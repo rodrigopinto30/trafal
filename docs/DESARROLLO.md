@@ -160,6 +160,7 @@ La revisión completa, cada falla con su arreglo y los **pasos de producción** 
 |---|---|
 | «Docker no responde» | Arrancá Docker; en Linux tu usuario tiene que estar en el grupo `docker`. |
 | Un puerto está ocupado (3000, 54321–54324) | Cambiá `WEB_PORT` en `.env`; para Supabase, cerrá lo que use esos puertos. |
+| `invalid cluster node while attaching to network` al arrancar (después de reiniciar la máquina) | Los contenedores apagados de Tradfal apuntaban a la red de Supabase anterior (el CLI la crea de nuevo al arrancar). `./start.sh` ya los borra antes de levantar; si apareciera igual: `docker rm tradfal-web-1 tradfal-gateway-1 tradfal-worker-1 && ./start.sh` (no guardan datos). Ese mensaje raro sale cuando Docker quedó como nodo de un Swarm roto: `docker swarm leave --force`. |
 | Quedó un estado raro | `./stop.sh --purge && ./start.sh` (empieza de cero). |
 | El login con Google o con Discord no aparece | Revisá que las dos variables de ese proveedor estén en `.env` y reiniciá (`./stop.sh && ./start.sh`: Supabase lee los proveedores al arrancar). |
 | «No pudimos guardar la foto» | El servidor guarda las imágenes en el S3 de Supabase Storage: tiene que estar corriendo (`./start.sh`) y el contenedor web necesita `host.docker.internal` (ya está en `docker-compose.yml`). `./start.sh` también crea el bucket `media`. |

@@ -186,6 +186,7 @@ COMPOSE=(docker compose --env-file .env --env-file .env.supabase -f docker-compo
 [ "$MODE" = "prod" ] && COMPOSE+=(-f docker-compose.prod.yml)
 
 step "Levantando la web (${MODE})"
+"${COMPOSE[@]}" rm -f >/dev/null 2>&1 || true
 UP_ARGS=(up -d --wait --wait-timeout 240 --build)
 [ "$FORCE_BUILD" = "1" ] && "${COMPOSE[@]}" build --no-cache --pull
 "${COMPOSE[@]}" "${UP_ARGS[@]}" || { "${COMPOSE[@]}" logs --tail 60 web >&2 || true; fail "La web no terminó de arrancar (mirá los logs de arriba)."; }
