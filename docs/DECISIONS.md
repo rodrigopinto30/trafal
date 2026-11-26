@@ -583,6 +583,12 @@ Migración nueva: `20261120000200_admin_roles.sql`.
 | **El aviso de «te sumamos» lleva a `/admin` y no ofrece apelar** | No es una sanción. | `notificationHref` y la lista de avisos lo tratan aparte de las suspensiones y lo oculto. |
 | **El primer admin de una instalación se nombra a mano**, una vez, en el SQL Editor | Sin admins, nadie puede llamar a la función. | Es la única escritura del rol fuera de la función y no queda en el registro (SEGURIDAD.md → Pasos de producción). |
 
+## Arrancar después de reiniciar la máquina (2026-11-26)
+
+| Decisión | Por qué | Consecuencia |
+|---|---|---|
+| **`start.sh` borra los contenedores apagados de Tradfal antes de levantarlos** (`docker compose rm -f`, sin `-s`) | Al reiniciar la máquina, el CLI de Supabase vuelve a crear `supabase_network_tradfal` con otro id, y los contenedores apagados de la web, el gateway y el worker seguían apuntando al viejo: Docker no podía conectarlos (`invalid cluster node while attaching to network`, pasó el 17 y el 26 de noviembre). | No guardan datos (la base vive en los volúmenes de Supabase y la web monta el código), así que compose los crea de nuevo en la red actual. Los que están corriendo no se tocan: correr `./start.sh` con todo levantado sigue sin cortar nada. |
+
 ## Géneros que se desmarcaban, botón «Atrás» y seguir desde las listas (2026-11-11)
 
 Sin migraciones. `components/profile/{topic-grid,profile-list,follow-button}.tsx`, `components/layout/back-button.tsx` y `app/[lang]/u/[username]/{following,followers}`; test e2e `profile-lists-and-back.spec.ts`.
