@@ -56,7 +56,10 @@
       "error": "No pudimos cargar tus notificaciones.",
       "seeAll": "Ver todas las notificaciones",
       "unread": "Sin leer"
-    }
+    },
+    "switchLanguage": "ENG",
+    "switchLanguageName": "ENG: ver Tradfal en inglés",
+    "switchLanguageHint": "Ver Tradfal en inglés"
   },
   "footer": {
     "tagline": "La red social para publicar videojuegos que se juegan en el navegador y compartir cómo se hacen.",
