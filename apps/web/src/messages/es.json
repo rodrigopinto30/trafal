@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "Tradfal",
-    "defaultTitle": "Tradfal - Publicá tu juego. Sumá jugadores.",
+    "defaultTitle": "Tradfal - ¿Hiciste un juego? Que lo jueguen.",
     "titleTemplate": "Tradfal - %s",
     "description": "Tradfal es la red social para quienes hacen videojuegos: subí un juego que se juega en el navegador, mostrá cómo lo hacés y recibí feedback de la comunidad."
   },
@@ -73,9 +73,9 @@
     "rights": "© {year} Tradfal"
   },
   "home": {
-    "titleLead": "Publicá tu juego.",
-    "titleAccent": "Sumá jugadores.",
-    "subtitle": "Juegos que se juegan en el navegador, hechos por gente que recién empieza. Jugá, comentá y subí el tuyo.",
+    "titleLead": "¿Hiciste un juego?",
+    "titleAccent": "Que lo jueguen.",
+    "subtitle": "Acá hay juegos hechos por gente que recién arranca. Se juegan en el navegador, sin instalar nada, y a quien los hizo le sirve un montón saber qué te pareció.",
     "ctaSignup": "Crear mi perfil gratis",
     "ctaUpload": "Subir un juego",
     "sections": {
@@ -1104,7 +1104,7 @@
     "listLabel": "Creadores"
   },
   "og": {
-    "tagline": "Publicá tu juego. Sumá jugadores.",
+    "tagline": "¿Hiciste un juego? Que lo jueguen.",
     "playFree": "Jugá gratis en el navegador",
     "byAuthor": "de {name}",
     "games": "{count, plural, one {# juego} other {# juegos}}",

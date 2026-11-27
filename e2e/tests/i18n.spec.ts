@@ -25,10 +25,10 @@ test.describe("idioma", () => {
 
   test("el idioma sale del sistema: español, inglés, y español si es un idioma que no tenemos", async ({ browser }) => {
     const cases = [
-      { acceptLanguage: "es-AR,es;q=0.9", url: /localhost:3000\/$/, heading: "Publicá tu juego.", lang: "es" },
-      { acceptLanguage: "en-US,en;q=0.9", url: /\/en$/, heading: "Publish your game.", lang: "en" },
-      { acceptLanguage: "en-GB,en;q=0.9,es;q=0.8", url: /\/en$/, heading: "Publish your game.", lang: "en" },
-      { acceptLanguage: "fr-FR,fr;q=0.9", url: /localhost:3000\/$/, heading: "Publicá tu juego.", lang: "es" },
+      { acceptLanguage: "es-AR,es;q=0.9", url: /localhost:3000\/$/, heading: "¿Hiciste un juego?", lang: "es" },
+      { acceptLanguage: "en-US,en;q=0.9", url: /\/en$/, heading: "Made a game?", lang: "en" },
+      { acceptLanguage: "en-GB,en;q=0.9,es;q=0.8", url: /\/en$/, heading: "Made a game?", lang: "en" },
+      { acceptLanguage: "fr-FR,fr;q=0.9", url: /localhost:3000\/$/, heading: "¿Hiciste un juego?", lang: "es" },
     ];
     for (const item of cases) {
       const context = await browser.newContext({ locale: item.acceptLanguage.split(",")[0], extraHTTPHeaders: { "Accept-Language": item.acceptLanguage } });
