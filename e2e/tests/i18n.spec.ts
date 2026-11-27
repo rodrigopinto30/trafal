@@ -2,15 +2,25 @@ import { expect, test } from "@playwright/test";
 import { gotoReady, loginWith, registerAccount, uniqueSuffix } from "./helpers/session";
 
 test.describe("idioma", () => {
-  test("no hay selector de idioma en ninguna parte: ni en la barra, ni en el menú, ni en el pie", async ({ page }) => {
-    await gotoReady(page, "/");
-    const burger = page.getByRole("button", { name: "Abrir menú" });
-    if (await burger.isVisible()) await burger.click();
+  test("la barra tiene a la vista un botón para ver la misma página en el otro idioma, también sin cuenta", async ({ page }) => {
+    await gotoReady(page, "/games/orbita");
+    const toEnglish = page.getByRole("banner").getByRole("button", { name: /^ENG/ });
+    await expect(toEnglish, "a la vista, sin abrir ningún menú").toBeVisible();
+    await expect(toEnglish).toHaveText("ENG");
+    await toEnglish.click();
+    await expect(page).toHaveURL(/\/en\/games\/orbita$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.getByRole("banner").getByRole("button", { name: /^ESP/ })).toHaveText("ESP");
 
-    await expect(page.locator("a[hreflang]")).toHaveCount(0);
-    await expect(page.getByRole("group", { name: "Idioma" })).toHaveCount(0);
-    await expect(page.getByText(/Cambiar el idioma|Switch language/)).toHaveCount(0);
-    await expect(page.getByRole("link", { name: /^(es|en) — / })).toHaveCount(0);
+    await page.goto("/");
+    await expect(page, "la elección queda recordada en este dispositivo").toHaveURL(/\/en$/);
+
+    await gotoReady(page, "/en?q=orbita");
+    await page.getByRole("banner").getByRole("button", { name: /^ESP/ }).click();
+    await expect(page, "conserva la búsqueda").toHaveURL(/localhost:3000\/\?q=orbita$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "es");
+    await page.goto("/");
+    await expect(page).toHaveURL(/localhost:3000\/$/);
   });
 
   test("el idioma sale del sistema: español, inglés, y español si es un idioma que no tenemos", async ({ browser }) => {
@@ -74,6 +84,16 @@ test.describe("idioma", () => {
     await page.getByRole("button", { name: "Save preferences" }).click();
     await expect(page).toHaveURL(/localhost:3000\/settings\/preferences$/);
     await expect(page.getByRole("heading", { level: 2, name: "Preferencias" })).toBeVisible();
+
+    // Con cuenta, el botón de la barra también lo guarda en la cuenta: otro dispositivo en español entra en inglés.
+    await page.getByRole("banner").getByRole("button", { name: /^ENG/ }).click();
+    await expect(page).toHaveURL(/\/en\/settings\/preferences$/);
+    await expect(page.getByRole("radio", { name: "English" })).toBeChecked();
+    const thirdDevice = await browser.newContext({ locale: "es-AR", extraHTTPHeaders: { "Accept-Language": "es-AR,es;q=0.9" } });
+    const third = await thirdDevice.newPage();
+    await loginWith(third, email, "Tradfal12345");
+    await expect(third).toHaveURL(/\/en$/);
+    await thirdDevice.close();
   });
 
   test("las preferencias piden iniciar sesión", async ({ page }) => {

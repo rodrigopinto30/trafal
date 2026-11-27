@@ -1,7 +1,7 @@
 "use client";
 
 import { Loader2Icon } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { UploadProgress } from "@/components/games/upload-progress";
 import { SettingsSection } from "@/components/settings/settings-section";
@@ -13,7 +13,7 @@ import { RevealedMessage } from "@/components/ui/revealed-message";
 import { Textarea } from "@/components/ui/textarea";
 import { useLocale, useTranslations } from "@/i18n/client";
 import { Link } from "@/i18n/link";
-import { localizePath, stripLocale } from "@/i18n/path";
+import { localizePath } from "@/i18n/path";
 import { formatBytes } from "@/lib/format";
 import { createGameAction } from "@/lib/games/upload-actions";
 import { createVersionAction } from "@/lib/games/version-actions";
@@ -27,6 +27,7 @@ import {
 } from "@/lib/games/upload-rules";
 import { useZipUpload } from "@/lib/games/use-zip-upload";
 import { GENRE_IDS } from "@/lib/profile/catalog";
+import { useVisitKey } from "@/lib/use-visit-key";
 
 type Phase = "idle" | "creating" | "uploading" | "confirming" | "reviewing" | "done";
 type CreatedGame = { id: string; publicId: string };
@@ -40,15 +41,7 @@ const ZIP_TYPES = ".zip,application/zip,application/x-zip-compressed";
  * mounted, so without this a form that was already used would come back filled with the last game.
  */
 export function NewGameForm() {
-  const pathname = usePathname();
-  const onThisPage = stripLocale(pathname).path === "/games/new";
-  const [wasOnThisPage, setWasOnThisPage] = useState(onThisPage);
-  const [visits, setVisits] = useState(0);
-  if (wasOnThisPage !== onThisPage) {
-    setWasOnThisPage(onThisPage);
-    if (!onThisPage) setVisits((count) => count + 1);
-  }
-  return <GameUploadForm key={visits} />;
+  return <GameUploadForm key={useVisitKey("/games/new")} />;
 }
 
 /**

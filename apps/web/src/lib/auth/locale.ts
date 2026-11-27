@@ -5,9 +5,12 @@ import { createClient } from "@/lib/supabase/server";
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
+/** How the language cookie is kept: a year, for the whole site, sent on navigations coming from other sites too. */
+export const LOCALE_COOKIE_OPTIONS = { maxAge: ONE_YEAR, path: "/", sameSite: "lax" } as const;
+
 /** Guarda el idioma en la cookie que lee el proxy para decidir en qué idioma mostrar las URLs sin prefijo. */
 export async function setLocaleCookie(locale: Locale): Promise<void> {
-  (await cookies()).set(LOCALE_COOKIE, locale, { maxAge: ONE_YEAR, path: "/", sameSite: "lax" });
+  (await cookies()).set(LOCALE_COOKIE, locale, LOCALE_COOKIE_OPTIONS);
 }
 
 /**

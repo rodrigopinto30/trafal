@@ -14,8 +14,14 @@ import { Link } from "@/i18n/link";
 import { signupAction } from "@/lib/auth/actions";
 import { MIN_AGE } from "@/lib/auth/terms";
 import { initialFormState } from "@/lib/forms";
+import { useVisitKey } from "@/lib/use-visit-key";
 
+/** The sign-up form, empty on every visit to /signup (Next keeps the previous screen mounted, with what was typed). */
 export function SignupForm() {
+  return <SignupFields key={useVisitKey("/signup")} />;
+}
+
+function SignupFields() {
   const t = useTranslations("auth");
   const locale = useLocale();
   const [state, formAction, pending] = useActionState(signupAction, initialFormState);

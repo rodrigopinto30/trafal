@@ -197,7 +197,7 @@ En esta guía, **Hoy** es lo que ya funciona y **Próximamente** lo que está pl
 
 **Hoy**
 - La interfaz está en **español rioplatense (con voseo)** y en **inglés**.
-- El idioma sale solo del navegador o el sistema; no hay selector a la vista. Con cuenta, lo cambiás en *Configuración → Preferencias*: queda guardado y vale en cualquier dispositivo donde inicies sesión.
+- El idioma sale del navegador o el sistema, y se cambia con el botón de la barra: **ENG** en el sitio en español, **ESP** en el inglés. Siempre está a la vista, también en el celular y sin cuenta. Lleva a la misma página en el otro idioma y queda recordado en ese dispositivo; con cuenta, también se guarda en la cuenta y vale en cualquier dispositivo donde inicies sesión (como en *Configuración → Preferencias*).
 - El español no lleva prefijo en la URL y el inglés usa `/en`. Los textos que escriben los creadores (títulos, descripciones, avances) se muestran como los escribieron.
 
 ### Juegos

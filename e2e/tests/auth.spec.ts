@@ -2,10 +2,29 @@ import { expect, test } from "@playwright/test";
 import { gotoReady, loginWith, logout } from "./helpers/session";
 
 test.describe("acceso", () => {
-  test("contraseña incorrecta muestra un error claro", async ({ page }) => {
+  test("contraseña incorrecta: muestra un error claro, vacía los dos campos y vuelve al email", async ({ page }) => {
     await loginWith(page, "valen@tradfal.test", "esto-no-es-la-clave1");
     await expect(page.getByRole("alert").filter({ hasText: "El email o la contraseña no coinciden." })).toBeVisible();
     await expect(page).toHaveURL(/\/login/);
+    await expect(page.getByLabel("Email")).toHaveValue("");
+    await expect(page.getByLabel("Contraseña", { exact: true })).toHaveValue("");
+    await expect(page.getByLabel("Email")).toBeFocused();
+  });
+
+  test("al irse y volver a «Iniciar sesión», el formulario está vacío y sin el error anterior", async ({ page }) => {
+    await loginWith(page, "valen@tradfal.test", "esto-no-es-la-clave1");
+    await expect(page.getByRole("alert").filter({ hasText: "no coinciden" })).toBeVisible();
+    await page.getByLabel("Email").fill("a-medio-escribir@tradfal.test");
+    await page.getByLabel("Contraseña", { exact: true }).fill("a-medio-escribir1");
+
+    await page.getByRole("link", { name: "Creá una gratis" }).click();
+    await expect(page).toHaveURL(/\/signup$/);
+    await page.getByRole("link", { name: "Iniciá sesión" }).click();
+    await expect(page).toHaveURL(/\/login$/);
+
+    await expect(page.getByLabel("Email")).toHaveValue("");
+    await expect(page.getByLabel("Contraseña", { exact: true })).toHaveValue("");
+    await expect(page.getByRole("alert").filter({ hasText: "no coinciden" })).toHaveCount(0);
   });
 
   test("las rutas protegidas mandan a iniciar sesión y vuelven después", async ({ page }) => {

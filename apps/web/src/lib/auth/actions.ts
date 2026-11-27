@@ -51,6 +51,7 @@ async function destinationAfterLogin(locale: Locale, next: string, userId: strin
   return localizePath(locale, next);
 }
 
+/** Signs in with email and password. A failed attempt gives nothing back to refill the form with: it starts empty again. */
 export async function loginAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const locale = readLocale(formData);
   const t = getTranslationsFor(locale, "auth");
@@ -60,14 +61,14 @@ export async function loginAction(_prev: FormState, formData: FormData): Promise
   const parsed = loginSchema.safeParse({ email: typedEmail, password: readText(formData, "password") });
   if (!parsed.success) {
     const fieldErrors = fieldErrorsFrom(parsed.error, AUTH_FORM_ERROR_KEYS, (key) => t(`errors.${key}`, { age: MIN_AGE }), "generic");
-    return { status: "error", fieldErrors, values: { email: typedEmail } };
+    return { status: "error", fieldErrors };
   }
 
   const supabase = await createClient();
   const captchaToken = readText(formData, "captchaToken") || undefined;
   const { data, error } = await supabase.auth.signInWithPassword({ ...parsed.data, options: { captchaToken } });
   if (error || !data.user) {
-    return { status: "error", message: t(`errors.${authErrorKey(error ?? {})}`), values: { email: parsed.data.email } };
+    return { status: "error", message: t(`errors.${authErrorKey(error ?? {})}`) };
   }
 
   // El idioma guardado en la cuenta manda sobre el del navegador: se recuerda en este dispositivo y se usa para el destino.

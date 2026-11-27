@@ -3,6 +3,7 @@ import { Logo } from "@/components/brand/logo";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "@/i18n/link";
 import { getTranslations } from "@/i18n/server";
+import { LanguageSwitch } from "./language-switch";
 import { MobileMenu } from "./mobile-menu";
 import { NavBell } from "./nav-bell";
 import { NavLinks } from "./nav-links";
@@ -30,6 +31,8 @@ export async function SiteNav() {
             </Suspense>
           </div>
           <span className="flex-1 md:hidden" aria-hidden="true" />
+
+          <LanguageSwitch />
 
           <Suspense fallback={null}>
             <NavBell />

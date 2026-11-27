@@ -56,7 +56,10 @@
       "error": "We could not load your notifications.",
       "seeAll": "See all notifications",
       "unread": "Unread"
-    }
+    },
+    "switchLanguage": "ESP",
+    "switchLanguageName": "ESP: view Tradfal in Spanish",
+    "switchLanguageHint": "View Tradfal in Spanish"
   },
   "footer": {
     "tagline": "The social network for publishing browser games and sharing how they're made.",
