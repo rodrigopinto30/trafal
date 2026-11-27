@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "Tradfal",
-    "defaultTitle": "Tradfal - Publish your game. Get players.",
+    "defaultTitle": "Tradfal - Made a game? Let people play it.",
     "titleTemplate": "Tradfal - %s",
     "description": "Tradfal is the social network for people making video games: upload a browser game, show how you build it and get feedback from the community."
   },
@@ -73,9 +73,9 @@
     "rights": "© {year} Tradfal"
   },
   "home": {
-    "titleLead": "Publish your game.",
-    "titleAccent": "Get players.",
-    "subtitle": "Browser games made by people just getting started. Play, comment and upload yours.",
+    "titleLead": "Made a game?",
+    "titleAccent": "Let people play it.",
+    "subtitle": "Here you'll find games made by people who are just starting out. They run right in your browser, nothing to install, and whoever made them would love to know what you think.",
     "ctaSignup": "Create my free profile",
     "ctaUpload": "Upload a game",
     "sections": {
@@ -1104,7 +1104,7 @@
     "listLabel": "Creators"
   },
   "og": {
-    "tagline": "Publish your game. Get players.",
+    "tagline": "Made a game? Let people play it.",
     "playFree": "Play free in the browser",
     "byAuthor": "by {name}",
     "games": "{count, plural, one {# game} other {# games}}",

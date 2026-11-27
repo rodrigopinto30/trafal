@@ -25,7 +25,7 @@ export async function VisitorHome() {
       <JsonLd data={webSiteData(locale, tMeta("description"))} />
       <section className="mx-auto max-w-[980px] px-5 pt-[clamp(40px,6vw,72px)] text-center">
         <h1 className="font-display text-[clamp(36px,5.8vw,62px)] leading-[1.04] font-bold tracking-tight text-glow-violet">
-          {t("titleLead")} <span className="text-gradient">{t("titleAccent")}</span>
+          {t("titleLead")} <span className="block text-gradient">{t("titleAccent")}</span>
         </h1>
         <p className="mx-auto mt-4 max-w-[620px] text-lg text-text-2">{t("subtitle")}</p>
 
