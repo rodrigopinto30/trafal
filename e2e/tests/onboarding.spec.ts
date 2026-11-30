@@ -21,18 +21,22 @@ test("quien llega sin haber aceptado antes (como con Google) confirma 18+ y tér
 
   await page.getByLabel("Tu @usuario").fill(username);
   await expect(page.getByText("¡Está libre!")).toBeVisible();
-  await page.getByLabel("Tu nombre").fill("Sin Casilla");
+  await page.getByLabel("Nombre", { exact: true }).fill("Sin");
+  await page.getByLabel("Apellido", { exact: true }).fill("Casilla");
 
-  // Sin la casilla (o sin nombre) el botón no se habilita; la base de datos también la exige.
+  // Sin la casilla (o sin nombre o apellido) el botón no se habilita; la base de datos también los exige.
   const enter = page.getByRole("button", { name: "Entrar a Tradfal" });
   await expect(enter).toBeDisabled();
   await adult.check();
   await expect(enter).toBeEnabled();
-  await page.getByLabel("Tu nombre").fill("   ");
+  await page.getByLabel("Nombre", { exact: true }).fill("   ");
+  await expect(enter).toBeDisabled();
+  await page.getByLabel("Nombre", { exact: true }).fill("Sin");
+  await page.getByLabel("Apellido", { exact: true }).fill("");
   await expect(enter).toBeDisabled();
 
   // Con la casilla tildada pero otro error (el @usuario no sirve): el error es el del @usuario y la casilla SIGUE tildada.
-  await page.getByLabel("Tu nombre").fill("Sin Casilla");
+  await page.getByLabel("Apellido", { exact: true }).fill("Casilla");
   await page.getByLabel("Tu @usuario").fill("ab");
   await enter.click();
   await expect(page.getByText("Ese @usuario no es válido", { exact: false }).first()).toBeVisible();
@@ -40,8 +44,10 @@ test("quien llega sin haber aceptado antes (como con Google) confirma 18+ y tér
   await page.getByLabel("Tu @usuario").fill(username);
   await expect(page.getByText("¡Está libre!")).toBeVisible();
 
-  await page.getByLabel("Tu nombre").fill("Sin Casilla");
+  await expect(page.getByLabel("Nombre", { exact: true })).toHaveValue("Sin");
+  await expect(page.getByLabel("Apellido", { exact: true })).toHaveValue("Casilla");
   await page.getByRole("button", { name: "Entrar a Tradfal" }).click();
   await expect(page).toHaveURL(new RegExp(`/u/${username}$`));
+  await expect(page.getByRole("heading", { level: 1, name: "Sin Casilla" })).toBeVisible();
   await logout(page);
 });

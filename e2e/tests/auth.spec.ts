@@ -38,7 +38,8 @@ test.describe("acceso", () => {
     await expect(page).toHaveURL(/\/settings\/profile$/);
     await expect(page.getByRole("heading", { level: 1, name: "Configuración" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "Editar perfil" })).toBeVisible();
-    await expect(page.getByLabel("Nombre")).toHaveValue("Valentina Ruiz");
+    await expect(page.getByLabel("Nombre", { exact: true })).toHaveValue("Valentina");
+    await expect(page.getByLabel("Apellido", { exact: true })).toHaveValue("Ruiz");
     await logout(page);
   });
 

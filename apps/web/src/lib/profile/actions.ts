@@ -35,7 +35,8 @@ export async function onboardingAction(_prev: FormState, formData: FormData): Pr
 
   const typed = {
     username: sanitizeLine(readText(formData, "username")),
-    displayName: sanitizeLine(readText(formData, "displayName")),
+    firstName: sanitizeLine(readText(formData, "firstName")),
+    lastName: sanitizeLine(readText(formData, "lastName")),
   };
   const parsed = onboardingSchema.safeParse(typed);
   if (!parsed.success) {
@@ -46,11 +47,12 @@ export async function onboardingAction(_prev: FormState, formData: FormData): Pr
     };
   }
 
-  const { username, displayName } = parsed.data;
+  const { username, firstName, lastName } = parsed.data;
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("complete_onboarding", {
     p_username: username,
-    p_display_name: displayName,
+    p_first_name: firstName,
+    p_last_name: lastName,
     p_terms_version: TERMS_VERSION,
     p_accept_terms: consented,
     p_age_confirmed: consented,
@@ -63,8 +65,10 @@ export async function onboardingAction(_prev: FormState, formData: FormData): Pr
     const fieldErrors: Record<string, string> = {};
     if (code === "username_taken" || code === "invalid_username" || code === "reserved_username") {
       fieldErrors.username = t(`errors.${code}`);
-    } else if (code === "invalid_display_name") {
-      fieldErrors.displayName = t("errors.invalid_display_name");
+    } else if (code === "invalid_first_name") {
+      fieldErrors.firstName = t("errors.invalid_first_name");
+    } else if (code === "invalid_last_name") {
+      fieldErrors.lastName = t("errors.invalid_last_name");
     } else if (code === "age_confirmation_required") {
       fieldErrors.consent = t("errors.age_confirmation_required", { age: MIN_AGE });
     } else if (code === "terms_required") {
@@ -74,7 +78,7 @@ export async function onboardingAction(_prev: FormState, formData: FormData): Pr
       status: "error",
       message: Object.keys(fieldErrors).length === 0 ? t(`errors.${code}`, { age: MIN_AGE }) : undefined,
       fieldErrors,
-      values: { username, displayName, consent: consented ? "on" : "" },
+      values: { username, firstName, lastName, consent: consented ? "on" : "" },
     };
   }
 
@@ -93,7 +97,8 @@ export async function updateProfileAction(_prev: FormState, formData: FormData):
   if (!user) redirect(localizePath(locale, "/login?next=%2Fsettings%2Fprofile"));
 
   const typed = {
-    displayName: readText(formData, "displayName"),
+    firstName: readText(formData, "firstName"),
+    lastName: readText(formData, "lastName"),
     bio: readText(formData, "bio"),
     city: readText(formData, "city"),
     country: readText(formData, "country"),
@@ -101,7 +106,8 @@ export async function updateProfileAction(_prev: FormState, formData: FormData):
   };
   // Para devolver el formulario como lo dejó la persona si hay errores.
   const typedValues = {
-    displayName: typed.displayName,
+    firstName: typed.firstName,
+    lastName: typed.lastName,
     bio: typed.bio,
     city: typed.city,
     country: typed.country,
@@ -113,15 +119,16 @@ export async function updateProfileAction(_prev: FormState, formData: FormData):
     const fieldErrors = fieldErrorsFrom(
       parsed.error,
       SETTINGS_FORM_ERROR_KEYS,
-      (key) => (key === "invalid_display_name" ? tOnboarding("errors.invalid_display_name") : t(`errors.${key}`)),
+      (key) => (key === "invalid_first_name" || key === "invalid_last_name" ? tOnboarding(`errors.${key}`) : t(`errors.${key}`)),
       "generic",
     );
     return { status: "error", fieldErrors, values: typedValues };
   }
 
-  const { displayName, bio, city, country, favoriteGenres } = parsed.data;
+  const { firstName, lastName, bio, city, country, favoriteGenres } = parsed.data;
   const values = {
-    displayName,
+    firstName,
+    lastName,
     bio,
     city: city ?? "",
     country: country ?? "",
@@ -133,7 +140,7 @@ export async function updateProfileAction(_prev: FormState, formData: FormData):
   // filtró la fila (cuenta suspendida): en ese caso la actualización «funciona» pero no cambia nada.
   const { data, error } = await supabase
     .from("profiles")
-    .update({ display_name: displayName, bio, city, country, favorite_genres: favoriteGenres })
+    .update({ first_name: firstName, last_name: lastName, bio, city, country, favorite_genres: favoriteGenres })
     .eq("id", user.id)
     .select("id");
 

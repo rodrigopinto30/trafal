@@ -79,7 +79,11 @@ export async function registerAccount(
 
   await page.getByLabel("Tu @usuario").fill(account.username);
   await expect(page.getByText("¡Está libre!")).toBeVisible();
-  await page.getByLabel("Tu nombre").fill(account.displayName);
+  // The public name is the first and the last name together: the last word goes as the last name («Persona Toast» → Persona + Toast).
+  const words = account.displayName.trim().split(/\s+/);
+  const lastName = words.length > 1 ? words.pop() ?? "" : "Prueba";
+  await page.getByLabel("Nombre", { exact: true }).fill(words.join(" "));
+  await page.getByLabel("Apellido", { exact: true }).fill(lastName);
   await page.getByRole("button", { name: "Entrar a Tradfal" }).click();
   await expect(page).toHaveURL(new RegExp(`/u/${account.username}$`));
 }

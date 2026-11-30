@@ -14,6 +14,12 @@ describe("notificationSentence", () => {
     expect(notificationSentence(item, t)).toBe("Ana comentó en Órbita");
   });
 
+  it("asks the accounts without a last name to complete their profile", () => {
+    expect(notificationSentence({ ...base, type: "profile", data: { action: "complete_name" } }, t)).toBe(
+      "Completá tu perfil: sumá tu apellido para que se vea tu nombre completo.",
+    );
+  });
+
   it("does not need an author or a game", () => {
     expect(notificationSentence({ ...base, type: "follow" }, t)).toBe("Alguien empezó a seguirte");
   });

@@ -16,7 +16,7 @@ Postgres (vía Supabase). El esquema completo del MVP está desde la Fase 1: **2
 | Tabla | Qué guarda | Quién escribe |
 |---|---|---|
 | `genres` | Catálogo (ids estables; los nombres viven en i18n). 17 géneros | Solo migraciones |
-| `profiles` | Perfil público: @usuario (inmutable en el MVP), nombre, bio, ciudad, país, géneros favoritos, ruta de la foto, contadores | Alta: `complete_onboarding`. Edición: dueño, solo 6 columnas |
+| `profiles` | Perfil público: @usuario (inmutable en el MVP), nombre y apellido (`first_name`, `last_name`; el nombre público `display_name` los junta y lo escribe solo la base), bio, ciudad, país, géneros favoritos, ruta de la foto, contadores | Alta: `complete_onboarding` (pide nombre y apellido). Edición: dueño, solo 7 columnas (nunca `display_name`) |
 | `profile_private` | Rol, suspensión, términos aceptados, idioma | El dueño solo cambia `locale`; el resto, funciones (`suspend_account` y `lift_suspension` para la suspensión, `set_account_role` para el rol; todas con registro) |
 | `follows` | Quién sigue a quién (grafo público) | Cada persona, solo sus filas |
 | `games` | Ficha del juego, versión activa, estado, contadores, `search_doc` (texto de búsqueda) | Dueño (borrador ⇄ publicado); moderación: funciones |

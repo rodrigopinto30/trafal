@@ -102,13 +102,14 @@ select is(public.username_available('badminton_club'), true, 'but a word that me
 select is(public.username_available('supporter'), true, 'and so is a longer word');
 select tests.create_user('nuevo@tradfal.test', 'e0000000-0000-0000-0000-000000000005');
 select tests.authenticate_as('e0000000-0000-0000-0000-000000000005');
-select throws_ok($$ select public.complete_onboarding('mi_tradfal', 'Nuevo', '2026-11-10', true, true) $$, 'P0001', 'reserved_username', 'onboarding refuses it too');
-select throws_ok($$ select public.complete_onboarding('nuevo_ok', 'Nuevo' || chr(8203), '2026-11-10', true, true) $$, 'P0001', 'invalid_display_name', 'and a display name with an invisible character');
+select throws_ok($$ select public.complete_onboarding('mi_tradfal', 'Nuevo', 'Apellido', '2026-11-10', true, true) $$, 'P0001', 'reserved_username', 'onboarding refuses it too');
+select throws_ok($$ select public.complete_onboarding('nuevo_ok', 'Nuevo' || chr(8203), 'Apellido', '2026-11-10', true, true) $$, 'P0001', 'invalid_first_name', 'and a first name with an invisible character');
 
 -- ------------------------------------------------------------------ public text is plain
 select tests.authenticate_as('a0000000-0000-0000-0000-000000000001');
-select throws_ok($$ update public.profiles set display_name = 'ana ' || chr(8238) || 'nimda' where id = 'a0000000-0000-0000-0000-000000000001' $$, '23514', null, 'a display name cannot flip the text around it');
-select throws_ok($$ update public.profiles set display_name = chr(12644) where id = 'a0000000-0000-0000-0000-000000000001' $$, '23514', null, 'nor be made of a blank filler');
+select throws_ok($$ update public.profiles set first_name = 'ana ' || chr(8238) || 'nimda' where id = 'a0000000-0000-0000-0000-000000000001' $$, '23514', null, 'a first name cannot flip the text around it');
+select throws_ok($$ update public.profiles set first_name = chr(12644) where id = 'a0000000-0000-0000-0000-000000000001' $$, '23514', null, 'nor be made of a blank filler');
+select throws_ok($$ update public.profiles set last_name = 'x' || chr(8203) || 'y' where id = 'a0000000-0000-0000-0000-000000000001' $$, '23514', null, 'nor can a last name hide an invisible character');
 select throws_ok($$ update public.games set title = 'Public' || chr(173) || ' game' where id = '11111111-1111-1111-1111-111111111103' $$, '23514', null, 'a title cannot hide a soft hyphen to look like another one');
 select throws_ok($$ update public.games set title = E'Two\nlines' where id = '11111111-1111-1111-1111-111111111103' $$, '23514', null, 'nor span two lines');
 select lives_ok($$ update public.profiles set bio = E'Line one\nLine two, with a family: ' || chr(128104) || chr(8205) || chr(128105) || chr(8205) || chr(128103) where id = 'a0000000-0000-0000-0000-000000000001' $$, 'a bio keeps its line breaks and emoji joined with zero-width joiners');

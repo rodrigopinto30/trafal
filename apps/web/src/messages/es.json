@@ -248,15 +248,17 @@
     },
     "usernameSuggest": "Podés probar con:",
     "usernameSuggestUse": "Usar @{username}",
-    "displayName": "Tu nombre",
-    "displayNameHint": "Puede ser tu nombre real o tu nombre artístico.",
+    "firstName": "Nombre",
+    "lastName": "Apellido",
+    "nameHint": "Así te van a ver en Tradfal: tu nombre y apellido.",
     "submit": "Entrar a Tradfal",
     "submitting": "Guardando…",
     "errors": {
       "username_taken": "Ese @usuario ya lo usa alguien más. Elegí otro.",
       "invalid_username": "Ese @usuario no es válido: usá entre 3 y 30 caracteres entre letras, números, punto o guion bajo.",
       "reserved_username": "Ese @usuario no está disponible. Elegí otro.",
-      "invalid_display_name": "Escribí tu nombre (hasta 50 caracteres).",
+      "invalid_first_name": "Escribí tu nombre (hasta 50 caracteres).",
+      "invalid_last_name": "Escribí tu apellido (hasta 50 caracteres).",
       "age_confirmation_required": "Tenés que confirmar que tenés {age} años o más.",
       "terms_required": "Tenés que aceptar los términos para continuar.",
       "already_onboarded": "Tu perfil ya estaba creado.",
@@ -712,7 +714,8 @@
       "title": "Editar perfil",
       "subtitle": "Contale a la comunidad quién sos y qué géneros te gustan.",
       "aboutTitle": "Sobre vos",
-      "displayName": "Nombre",
+      "firstName": "Nombre",
+      "lastName": "Apellido",
       "bio": "Bio",
       "bioHint": "Contá algo sobre vos (hasta 280 caracteres).",
       "city": "Ciudad",
@@ -1556,6 +1559,9 @@
         "appealOverturned": "Revisamos tu apelación: revertimos la decisión",
         "counterUpheld": "Revisamos tu contranotificación: el contenido sigue oculto",
         "counterOverturned": "Revisamos tu contranotificación: volvimos a publicar el contenido"
+      },
+      "profile": {
+        "completeName": "Completá tu perfil: sumá tu apellido para que se vea tu nombre completo."
       }
     },
     "answer": "Respuesta: {note}",

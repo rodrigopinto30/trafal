@@ -13,11 +13,13 @@ import { useLocale, useTranslations } from "@/i18n/client";
 import { initialFormState } from "@/lib/forms";
 import { useSuccessToast } from "@/lib/use-success-toast";
 import { updateProfileAction } from "@/lib/profile/actions";
+import { NAME_MAX } from "@/lib/validation/profile-rules";
 
 type Props = {
   /** Países ya traducidos y ordenados. Se arman en el servidor: ver la nota en la página. */
   countries: { code: string; name: string }[];
-  displayName: string;
+  firstName: string;
+  lastName: string;
   bio: string;
   city: string;
   country: string;
@@ -34,7 +36,8 @@ export function EditProfileForm({ countries, ...initial }: Props) {
   useSuccessToast(state);
 
   const values = state.values ?? {
-    displayName: initial.displayName,
+    firstName: initial.firstName,
+    lastName: initial.lastName,
     bio: initial.bio,
     city: initial.city,
     country: initial.country,
@@ -52,8 +55,11 @@ export function EditProfileForm({ countries, ...initial }: Props) {
         {/* En pantallas anchas: nombre, ciudad y país a la izquierda y la bio a la derecha, para no estirar campos cortos a 850 px. */}
         <div className="grid gap-6 md:grid-cols-2 md:gap-x-8">
           <div className="grid content-start gap-6">
-            <Field id="displayName" label={t("profile.displayName")} error={state.fieldErrors?.displayName}>
-              {(control) => <Input {...control} name="displayName" autoComplete="name" maxLength={50} required defaultValue={values.displayName} />}
+            <Field id="firstName" label={t("profile.firstName")} error={state.fieldErrors?.firstName}>
+              {(control) => <Input {...control} name="firstName" autoComplete="given-name" maxLength={NAME_MAX} required defaultValue={values.firstName} />}
+            </Field>
+            <Field id="lastName" label={t("profile.lastName")} error={state.fieldErrors?.lastName}>
+              {(control) => <Input {...control} name="lastName" autoComplete="family-name" maxLength={NAME_MAX} required defaultValue={values.lastName} />}
             </Field>
             <Field id="city" label={t("profile.city")} error={state.fieldErrors?.city}>
               {(control) => <Input {...control} name="city" autoComplete="address-level2" maxLength={80} defaultValue={values.city} />}

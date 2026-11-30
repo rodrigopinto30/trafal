@@ -3,6 +3,7 @@ import { AVATAR_FORMATS, MAX_AVATAR_BYTES } from "@/lib/media/avatar";
 import { GENRE_IDS, isCountryCode } from "@/lib/profile/catalog";
 import { checkUsernameFormat, normalizeUsername } from "@/lib/username";
 import { localeSchema } from "./common";
+import { NAME_MAX } from "./profile-rules";
 import { charLength, sanitizeLine, sanitizeMultiline, unique } from "./text";
 
 /* ---------------------------------------------------------------------------------------------
@@ -11,11 +12,12 @@ import { charLength, sanitizeLine, sanitizeMultiline, unique } from "./text";
  *   · Resto: claves de «settings.errors».
  * ------------------------------------------------------------------------------------------- */
 
-export const ONBOARDING_FORM_ERROR_KEYS = ["invalid_username", "reserved_username", "invalid_display_name", "generic"] as const;
+export const ONBOARDING_FORM_ERROR_KEYS = ["invalid_username", "reserved_username", "invalid_first_name", "invalid_last_name", "generic"] as const;
 export type OnboardingFormErrorKey = (typeof ONBOARDING_FORM_ERROR_KEYS)[number];
 
 export const SETTINGS_FORM_ERROR_KEYS = [
-  "invalid_display_name",
+  "invalid_first_name",
+  "invalid_last_name",
   "bioTooLong",
   "cityTooLong",
   "invalidCountry",
@@ -24,15 +26,19 @@ export const SETTINGS_FORM_ERROR_KEYS = [
 ] as const;
 export type SettingsFormErrorKey = (typeof SETTINGS_FORM_ERROR_KEYS)[number];
 
-export const DISPLAY_NAME_MAX = 50;
 export const BIO_MAX = 280;
 export const CITY_MAX = 80;
 
-/** Nombre para mostrar: una línea, 1 a 50 caracteres, sin caracteres invisibles. */
-export const displayNameSchema = z
-  .string()
-  .transform(sanitizeLine)
-  .refine((value) => charLength(value) >= 1 && charLength(value) <= DISPLAY_NAME_MAX, "invalid_display_name");
+/** Nombre o apellido: una línea, 1 a 50 caracteres, sin caracteres invisibles. Juntos forman el nombre público. */
+function namePartSchema(invalidKey: "invalid_first_name" | "invalid_last_name") {
+  return z
+    .string()
+    .transform(sanitizeLine)
+    .refine((value) => charLength(value) >= 1 && charLength(value) <= NAME_MAX, invalidKey);
+}
+
+export const firstNameSchema = namePartSchema("invalid_first_name");
+export const lastNameSchema = namePartSchema("invalid_last_name");
 
 /** @usuario: se normaliza (minúsculas, sin acentos) y después se valida la forma y que no esté reservado. */
 export const usernameSchema = z
@@ -46,7 +52,8 @@ export const usernameSchema = z
 
 export const onboardingSchema = z.object({
   username: usernameSchema,
-  displayName: displayNameSchema,
+  firstName: firstNameSchema,
+  lastName: lastNameSchema,
 });
 
 /** Lista de ids de un catálogo cerrado: sin repetidos y todos conocidos. */
@@ -60,7 +67,8 @@ function catalogList(allowed: readonly string[], invalidKey: string) {
 }
 
 export const updateProfileSchema = z.object({
-  displayName: displayNameSchema,
+  firstName: firstNameSchema,
+  lastName: lastNameSchema,
   bio: z
     .string()
     .transform(sanitizeMultiline)

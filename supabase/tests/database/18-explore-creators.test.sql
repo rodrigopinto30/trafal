@@ -16,11 +16,11 @@ returns text language sql as $$
   join public.profiles p on p.id = r.id
 $$;
 
-update public.profiles set display_name = 'Ana Gómez', favorite_genres = '{puzzle,cozy}', followers_count = 5, created_at = now() - interval '30 days' where username = 'ana';
-update public.profiles set display_name = 'Bruno Ñandú', favorite_genres = '{horror}', followers_count = 20, created_at = now() - interval '20 days' where username = 'bruno';
-update public.profiles set display_name = 'Carla Ruiz', favorite_genres = '{puzzle}', followers_count = 1, created_at = now() - interval '10 days' where username = 'carla';
-update public.profiles set display_name = 'Diego Sin Juegos', favorite_genres = '{puzzle}', followers_count = 99, created_at = now() - interval '1 day' where username = 'diego';
-update public.profiles set display_name = 'Eli', favorite_genres = '{}', followers_count = 0, created_at = now() - interval '2 days' where username = 'eli.pixels';
+update public.profiles set first_name = 'Ana', last_name = 'Gómez', favorite_genres = '{puzzle,cozy}', followers_count = 5, created_at = now() - interval '30 days' where username = 'ana';
+update public.profiles set first_name = 'Bruno', last_name = 'Ñandú', favorite_genres = '{horror}', followers_count = 20, created_at = now() - interval '20 days' where username = 'bruno';
+update public.profiles set first_name = 'Carla', last_name = 'Ruiz', favorite_genres = '{puzzle}', followers_count = 1, created_at = now() - interval '10 days' where username = 'carla';
+update public.profiles set first_name = 'Diego', last_name = 'Sin Juegos', favorite_genres = '{puzzle}', followers_count = 99, created_at = now() - interval '1 day' where username = 'diego';
+update public.profiles set first_name = 'Eli', last_name = null, favorite_genres = '{}', followers_count = 0, created_at = now() - interval '2 days' where username = 'eli.pixels';
 
 -- ana has two published games, bruno one, carla one, eli one, and a draft; diego only a draft.
 insert into public.games (id, owner_id, title, genre_id) values

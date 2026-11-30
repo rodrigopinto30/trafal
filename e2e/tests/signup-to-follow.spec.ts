@@ -75,7 +75,8 @@ test("una persona nueva se registra, completa su perfil, lo edita y sigue a otra
   await expect(page.getByText("¡Está libre!")).toBeVisible();
   // Se registró con la casilla marcada: el onboarding no la vuelve a pedir.
   await expect(page.getByRole("checkbox")).toHaveCount(0);
-  await page.getByLabel("Tu nombre").fill("Persona de Prueba");
+  await page.getByLabel("Nombre", { exact: true }).fill("Persona de");
+  await page.getByLabel("Apellido", { exact: true }).fill("Prueba");
   await page.screenshot({ path: `screenshots/${testInfo.project.name}-flujo-onboarding.png`, fullPage: true });
   await page.getByRole("button", { name: "Entrar a Tradfal" }).click();
 

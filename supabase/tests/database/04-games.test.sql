@@ -129,7 +129,7 @@ select is((select count(*) from public.game_questions), 1::bigint, 'el público 
 
 -- ------------------------------------------------------------------ al editarse el nombre, se reindexa el buscador
 select tests.clear_authentication();
-update public.profiles set display_name = 'Anastasia Pixel' where username = 'ana';
+update public.profiles set first_name = 'Anastasia', last_name = 'Pixel' where username = 'ana';
 select ok((select search_doc @@ to_tsquery('simple', 'anastasia') from public.games where title = 'Luciérnaga Valiente'), 'si cambia el nombre de la creadora, sus juegos se reindexan');
 
 -- ------------------------------------------------------------------ borrar la cuenta se lleva todo

@@ -21,7 +21,7 @@ select is((select count(*) from public.profiles), 3::bigint, 'los perfiles son p
 select is((select count(*) from public.genres), 17::bigint, 'el catálogo de géneros es público');
 select throws_ok($$ select * from public.profile_private $$, '42501', null, 'anon NO puede leer datos privados');
 select throws_ok($$ update public.profiles set bio = 'x' $$, '42501', null, 'anon no edita perfiles');
-select throws_ok($$ select public.complete_onboarding('zzz_user', 'Z', '2026-11', true, true) $$, '42501', null, 'anon no puede hacer onboarding');
+select throws_ok($$ select public.complete_onboarding('zzz_user', 'Z', 'Apellido', '2026-11', true, true) $$, '42501', null, 'anon no puede hacer onboarding');
 
 -- ---------------------------------------------------------------- ana (usuaria común)
 select tests.authenticate_as('a0000000-0000-0000-0000-000000000001');
@@ -48,7 +48,13 @@ select throws_ok($$ delete from public.profiles where username = 'ana' $$, '4250
 -- Validaciones de datos
 select throws_ok($$ update public.profiles set bio = repeat('x', 281) where username = 'ana' $$, '23514', null, 'bio de más de 280 caracteres');
 select throws_ok($$ update public.profiles set country = 'arg' where username = 'ana' $$, '23514', null, 'país: ISO-2 en mayúsculas');
-select throws_ok($$ update public.profiles set display_name = '   ' where username = 'ana' $$, '23514', null, 'nombre vacío');
+select throws_ok($$ update public.profiles set first_name = '   ' where username = 'ana' $$, '23514', null, 'nombre vacío');
+select throws_ok($$ update public.profiles set last_name = repeat('x', 51) where username = 'ana' $$, '23514', null, 'apellido de más de 50 caracteres');
+select throws_ok($$ update public.profiles set display_name = 'Otra Persona' where username = 'ana' $$, '42501', null, 'el nombre público no se escribe: lo arma la base');
+select lives_ok($$ update public.profiles set first_name = ' Ana ', last_name = ' Gómez ' where username = 'ana' $$, 'nombre y apellido');
+select is((select display_name from public.profiles where username = 'ana'), 'Ana Gómez', 'el nombre público es el nombre y el apellido, sin espacios de más');
+select lives_ok($$ update public.profiles set last_name = '  ' where username = 'ana' $$, 'un apellido en blanco queda vacío');
+select is((select display_name || '|' || coalesce(last_name, 'null') from public.profiles where username = 'ana'), 'Ana|null', 'y el nombre público vuelve a ser solo el nombre');
 select lives_ok($$ update public.profiles set country = 'AR', city = 'Rosario' where username = 'ana' $$, 'datos válidos');
 
 -- Géneros favoritos (la grilla del perfil)
@@ -125,27 +131,29 @@ select is(public.username_available('___'), false, 'tiene que haber al menos una
 select is(public.username_available('explore'), true, 'las palabras de rutas del sitio ya no están reservadas (los perfiles viven en /u/)');
 select is(public.username_available('soporte'), false, 'las que permitirían hacerse pasar por el equipo siguen reservadas');
 
-select throws_ok($$ select public.complete_onboarding('nuevo_user', 'Nuevo', '2026-11', true, false) $$, 'P0001', 'age_confirmation_required', 'exige confirmar la edad (18+)');
-select throws_ok($$ select public.complete_onboarding('nuevo_user', 'Nuevo', '2026-11', false, true) $$, 'P0001', 'terms_required', 'exige aceptar los términos');
-select throws_ok($$ select public.complete_onboarding('a', 'Nuevo', '2026-11', true, true) $$, 'P0001', 'invalid_username', 'username inválido');
-select throws_ok($$ select public.complete_onboarding('abc.', 'Nuevo', '2026-11', true, true) $$, 'P0001', 'invalid_username', 'username que termina en punto');
-select throws_ok($$ select public.complete_onboarding('tradfal', 'Nuevo', '2026-11', true, true) $$, 'P0001', 'reserved_username', 'username reservado');
-select throws_ok($$ select public.complete_onboarding('Soporte', 'Nuevo', '2026-11', true, true) $$, 'P0001', 'reserved_username', 'username reservado (sin distinguir mayúsculas)');
-select throws_ok($$ select public.complete_onboarding('nuevo_user', '   ', '2026-11', true, true) $$, 'P0001', 'invalid_display_name', 'nombre vacío');
+select throws_ok($$ select public.complete_onboarding('nuevo_user', 'Nuevo', 'Apellido', '2026-11', true, false) $$, 'P0001', 'age_confirmation_required', 'exige confirmar la edad (18+)');
+select throws_ok($$ select public.complete_onboarding('nuevo_user', 'Nuevo', 'Apellido', '2026-11', false, true) $$, 'P0001', 'terms_required', 'exige aceptar los términos');
+select throws_ok($$ select public.complete_onboarding('a', 'Nuevo', 'Apellido', '2026-11', true, true) $$, 'P0001', 'invalid_username', 'username inválido');
+select throws_ok($$ select public.complete_onboarding('abc.', 'Nuevo', 'Apellido', '2026-11', true, true) $$, 'P0001', 'invalid_username', 'username que termina en punto');
+select throws_ok($$ select public.complete_onboarding('tradfal', 'Nuevo', 'Apellido', '2026-11', true, true) $$, 'P0001', 'reserved_username', 'username reservado');
+select throws_ok($$ select public.complete_onboarding('Soporte', 'Nuevo', 'Apellido', '2026-11', true, true) $$, 'P0001', 'reserved_username', 'username reservado (sin distinguir mayúsculas)');
+select throws_ok($$ select public.complete_onboarding('nuevo_user', '   ', 'Apellido', '2026-11', true, true) $$, 'P0001', 'invalid_first_name', 'nombre vacío');
+select throws_ok($$ select public.complete_onboarding('nuevo_user', 'Nuevo', '  ', '2026-11', true, true) $$, 'P0001', 'invalid_last_name', 'apellido vacío');
+select throws_ok($$ select public.complete_onboarding('nuevo_user', 'Nuevo', repeat('x', 51), '2026-11', true, true) $$, 'P0001', 'invalid_last_name', 'apellido de más de 50 caracteres');
 select lives_ok($$ update public.profiles set country = 'AR', city = 'Rosario' where username = 'ana' $$, 'datos válidos');
-select throws_ok($$ select public.complete_onboarding('Ana', 'Otra Ana', '2026-11', true, true) $$, 'P0001', 'username_taken', 'username ocupado (sin distinguir mayúsculas)');
+select throws_ok($$ select public.complete_onboarding('Ana', 'Otra Ana', 'Apellido', '2026-11', true, true) $$, 'P0001', 'username_taken', 'username ocupado (sin distinguir mayúsculas)');
 select is((select count(*) from public.profiles where id = 'e0000000-0000-0000-0000-000000000005'), 0::bigint, 'los intentos fallidos no dejan perfiles a medias');
 
-select lives_ok($$ select public.complete_onboarding('Nuevo_User', '  Nuevo  ', '2026-11', true, true, 'en') $$, 'onboarding correcto');
+select lives_ok($$ select public.complete_onboarding('Nuevo_User', '  Nuevo  ', ' Apellido ', '2026-11', true, true, 'en') $$, 'onboarding correcto');
 select is((select username from public.profiles where id = 'e0000000-0000-0000-0000-000000000005'), 'nuevo_user', 'el username se guarda en minúsculas');
-select is((select display_name from public.profiles where id = 'e0000000-0000-0000-0000-000000000005'), 'Nuevo', 'el nombre se guarda sin espacios sobrantes');
+select is((select first_name || '|' || last_name || '|' || display_name from public.profiles where id = 'e0000000-0000-0000-0000-000000000005'), 'Nuevo|Apellido|Nuevo Apellido', 'el nombre y el apellido se guardan sin espacios sobrantes y forman el nombre público');
 select is((select locale from public.profile_private), 'en', 'idioma elegido');
 select is((select role from public.profile_private), 'user', 'el onboarding nunca crea admins');
 select is((select status from public.profile_private), 'active', 'cuenta activa');
 select isnt((select terms_accepted_at from public.profile_private), null, 'queda registrada la aceptación de términos');
 select isnt((select age_confirmed_at from public.profile_private), null, 'queda registrada la confirmación de edad');
 select is(private.can_write(), true, 'después del onboarding ya puede escribir');
-select throws_ok($$ select public.complete_onboarding('otro_nombre', 'Otro', '2026-11', true, true) $$, 'P0001', 'already_onboarded', 'no se puede repetir el onboarding');
+select throws_ok($$ select public.complete_onboarding('otro_nombre', 'Otro', 'Apellido', '2026-11', true, true) $$, 'P0001', 'already_onboarded', 'no se puede repetir el onboarding');
 
 select * from finish();
 rollback;

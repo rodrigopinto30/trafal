@@ -7,7 +7,7 @@ export type NotificationData = { action?: string; target_type?: string; reason?:
 
 export type NotificationItem = {
   id: string;
-  type: "comment" | "reply" | "like" | "follow" | "helpful" | "version_ready" | "version_error" | "moderation";
+  type: "comment" | "reply" | "like" | "follow" | "helpful" | "version_ready" | "version_error" | "moderation" | "profile";
   read_at: string | null;
   created_at: string;
   data: NotificationData;
