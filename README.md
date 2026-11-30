@@ -301,6 +301,6 @@ En esta guía, **Hoy** es lo que ya funciona y **Próximamente** lo que está pl
 - **Validación:** Zod 4 en el servidor, con textos propios de internacionalización (español e inglés).
 - **Datos y autenticación:** Supabase: PostgreSQL 17 con seguridad por filas (RLS), Auth con email, Google y Discord, y Realtime.
 - **Almacenamiento de imágenes:** Cloudflare R2 en producción y el almacenamiento S3 de Supabase en local, con el SDK de AWS.
-- **Procesamiento de juegos** *(planificado)*: worker en Python, en contenedor y desplegado en Fly.io; servido por un gateway en Cloudflare Workers.
+- **Procesamiento de juegos:** worker en Python que revisa cada `.zip` y gateway en Node que sirve cada juego en su propio subdominio; en producción corren con Docker en un servidor propio, detrás de un Cloudflare Tunnel (`deploy/games-server/`).
 - **Infraestructura:** Docker y Docker Compose; pnpm y Node 24. Despliegue previsto en Vercel y Cloudflare.
 - **Calidad:** Vitest, pgTAP, Playwright con axe-core y el validador de HTML de la W3C, y ESLint.

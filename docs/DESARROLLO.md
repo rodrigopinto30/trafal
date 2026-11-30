@@ -109,6 +109,37 @@ Las imágenes y los videos que sube la gente se sirven desde el dominio público
 
 En local no hace falta: Supabase Storage no manda `nosniff` y `tools/check-media-headers.sh` (sin argumentos, prueba la última foto de la base local) lo marca como faltante; es esperable.
 
+### Servidor de juegos en producción
+
+La web vive en Vercel, pero el **worker** (revisa los `.zip`) y el **gateway** (sirve cada juego en `<id>.<dominio de juegos>`) necesitan un programa prendido todo el tiempo: corren con Docker en un servidor propio (un VPS con Ubuntu 24.04), junto con un **Cloudflare Tunnel** que conecta el dominio de juegos con el gateway. Todo está en [`deploy/games-server/`](../deploy/games-server/).
+
+- **Nada escucha en un puerto público.** El firewall del servidor solo deja entrar SSH (con clave, sin contraseña); los juegos llegan por el túnel, que sale del servidor hacia Cloudflare. Cloudflare pone el certificado de `*.<dominio de juegos>`.
+- **Configuración en `/opt/tradfal/.env` del servidor** (modelo: `deploy/games-server/server.env.example`). Las claves no se escriben a mano ni pasan por un chat: las pide `set-secrets.sh` en el propio servidor.
+- **Tres tokens de R2 distintos, cada uno con lo mínimo**: la web (*Object Read & Write* sobre los cuatro buckets), el worker (*Object Read & Write* solo sobre cuarentena y juegos) y el gateway (*Object Read only* solo sobre juegos).
+- **La base**: el worker entra como `game_worker` por la dirección directa de Supabase (`db.<ref>.supabase.co`, que solo tiene IPv6: la red de Docker lo tiene habilitado) con `sslmode=verify-full` y el certificado raíz de Supabase.
+
+Tareas comunes (desde la raíz del repo; `<servidor>` es `root@<ip>`):
+
+```bash
+deploy/games-server/deploy.sh <servidor>                       # sube el código del worker y el gateway, reconstruye y reinicia lo que cambió
+ssh <servidor> docker logs -f tradfal-worker-1                  # qué revisa el worker (y por qué rechaza un zip)
+ssh <servidor> docker logs -f tradfal-gateway-1                 # qué pide el navegador al servidor de juegos
+ssh <servidor> docker ps                                        # estado de los tres contenedores (worker, gateway, tunnel)
+ssh -t <servidor> /opt/tradfal/app/deploy/games-server/set-secrets.sh worker    # cambiar la clave de R2 del worker
+ssh -t <servidor> /opt/tradfal/app/deploy/games-server/set-secrets.sh gateway   # cambiar la clave de R2 del gateway
+```
+
+Montarlo en un servidor nuevo (una vez):
+
+1. Ubuntu 24.04 con tu clave SSH. Endurecerlo: SSH solo con clave, `ufw` con solo `OpenSSH`, `unattended-upgrades`, Docker desde su repositorio oficial con logs acotados.
+2. Escribir `/opt/tradfal/.env` con los valores de `server.env.example` y correr `deploy.sh`: sube el código y avisa que faltan las claves.
+3. `set-secrets.sh worker` (pide el token del worker, genera la contraseña de `game_worker` y muestra el `alter role … with login password …` que hay que correr una vez en el SQL Editor de Supabase) y `set-secrets.sh gateway`.
+4. El túnel: en el servidor, `cloudflared tunnel login` (se autoriza en el navegador, eligiendo **solo** el dominio de juegos), `cloudflared tunnel create tradfal-games` y `cloudflared tunnel route dns tradfal-games "*.<dominio de juegos>"` (y el dominio pelado). La credencial queda en `/opt/tradfal/cloudflared/<id>.json` y su id va en `TUNNEL_ID`. Después se borra `cert.pem`: el túnel no lo necesita.
+5. `COMPOSE_PROFILES=games` en el `.env` y `deploy.sh` otra vez: levanta el gateway y el túnel.
+6. En Vercel, `NEXT_PUBLIC_GAMES_BASE_URL=https://<dominio de juegos>` y un deploy nuevo (sin caché).
+
+**Ojo con las migraciones**: el despliegue de la web en Vercel no toca la base. Después de mergear una migración hay que aplicarla en producción (`.tools/supabase migration list --linked` muestra cuáles faltan, `.tools/supabase db push --linked` las aplica). Si falta una, la web falla en silencio: el 2026-11-30 la lista de juegos salía vacía porque la base no tenía la columna del GIF.
+
 ## Cómo está armado
 
 ```
