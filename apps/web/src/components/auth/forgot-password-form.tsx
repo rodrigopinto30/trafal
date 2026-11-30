@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { CaptchaField, captchaEnabled } from "@/components/security/captcha-field";
 import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Field } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { Input } from "@/components/ui/input";
@@ -39,9 +40,9 @@ export function ForgotPasswordForm() {
         )}
       </Field>
       <CaptchaField action="recover" resetKey={state} onReadyChange={setCaptchaReady} />
-      <Button type="submit" disabled={pending || !captchaReady}>
+      <SubmitButton when="complete" disabled={pending || !captchaReady}>
         {pending ? t("forgot.submitting") : t("forgot.submit")}
-      </Button>
+      </SubmitButton>
     </form>
   );
 }

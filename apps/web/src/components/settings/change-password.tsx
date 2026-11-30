@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { CaptchaField, captchaEnabled } from "@/components/security/captcha-field";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Field } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { PasswordInput } from "@/components/ui/password-input";
@@ -45,20 +45,20 @@ export function ChangePassword() {
       {state.status === "error" && state.message ? <FormMessage>{state.message}</FormMessage> : null}
       <Field id="change-password-current" label={t("password.current")} error={state.fieldErrors?.current}>
         {(control) => (
-          <PasswordInput {...control} name="current" value={current} onChange={(event) => setCurrent(event.target.value)} autoComplete="current-password" maxLength={DELETE_SECRET_MAX} {...toggle} />
+          <PasswordInput {...control} name="current" required value={current} onChange={(event) => setCurrent(event.target.value)} autoComplete="current-password" maxLength={DELETE_SECRET_MAX} {...toggle} />
         )}
       </Field>
       <Field id="change-password-new" label={t("password.new")} hint={t("password.newHint")} error={state.fieldErrors?.password}>
-        {(control) => <PasswordInput {...control} name="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="new-password" minLength={8} {...toggle} />}
+        {(control) => <PasswordInput {...control} name="password" required value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="new-password" minLength={8} {...toggle} />}
       </Field>
       <Field id="change-password-confirm" label={t("password.confirm")} error={state.fieldErrors?.confirm}>
-        {(control) => <PasswordInput {...control} name="confirm" value={confirm} onChange={(event) => setConfirm(event.target.value)} autoComplete="new-password" minLength={8} {...toggle} />}
+        {(control) => <PasswordInput {...control} name="confirm" required value={confirm} onChange={(event) => setConfirm(event.target.value)} autoComplete="new-password" minLength={8} {...toggle} />}
       </Field>
       <CaptchaField action="change_password" resetKey={state} onReadyChange={setCaptchaReady} />
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <Button type="submit" disabled={pending || !captchaReady}>
+        <SubmitButton when="complete" disabled={pending || !captchaReady}>
           {pending ? t("password.submitting") : t("password.submit")}
-        </Button>
+        </SubmitButton>
         <Link href="/forgot-password" className="inline-flex min-h-11 items-center rounded-lg text-sm text-text-2 underline-offset-4 hover:text-foreground hover:underline">
           {t("password.forgot")}
         </Link>

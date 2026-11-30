@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { SettingsSection } from "@/components/settings/settings-section";
 import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -185,7 +186,7 @@ export function EditGameForm({ game }: EditGameFormProps) {
       <div className="grid gap-3">
         {formMessage ? <RevealedMessage>{formMessage}</RevealedMessage> : null}
         <div className="flex flex-wrap gap-3">
-          <Button type="submit" disabled={saving}>
+          <SubmitButton when="changed" disabled={saving}>
             {saving ? (
               <>
                 <Loader2Icon className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
@@ -194,7 +195,7 @@ export function EditGameForm({ game }: EditGameFormProps) {
             ) : (
               tEdit("submit")
             )}
-          </Button>
+          </SubmitButton>
           <Button asChild variant="outline">
             <Link href={`/games/${game.publicId}/manage`}>{tEdit("cancel")}</Link>
           </Button>

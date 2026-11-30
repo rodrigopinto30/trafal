@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { UploadProgress } from "@/components/games/upload-progress";
 import { SettingsSection } from "@/components/settings/settings-section";
 import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Field } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { Input } from "@/components/ui/input";
@@ -68,6 +69,11 @@ function itemsOf(editing: EditingPost | undefined, fileLabel: (number: number) =
   }));
 }
 
+/** What an update says and shows, to tell whether editing changed anything (files by id, in order, with their descriptions). */
+function postSnapshot(kind: string, gameId: string, body: string, highlight: string, items: Item[]): string {
+  return JSON.stringify([kind, gameId, body, highlight, items.map((item) => [item.existingId ?? item.key, item.alt])]);
+}
+
 /**
  * Form to publish an update or edit one: a type, an optional game of the author's, the text and up to four files (each with a
  * description) that can be added, removed and put in any order. The checks here only save a round trip; the server inspects
@@ -89,6 +95,9 @@ export function PostForm({ games, username, initialGameId, editing }: Props) {
   const [message, setMessage] = useState<string | undefined>();
   const [percent, setPercent] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [savedSnapshot] = useState(() => postSnapshot(kind, gameId, body, highlight, items));
+  const complete = body.trim() !== "" && !(kind === "nuevo_juego" && gameId === "");
+  const ready = complete && (!editing || postSnapshot(kind, gameId, body, highlight, items) !== savedSnapshot);
 
   useEffect(() => {
     const created = urls.current;
@@ -311,9 +320,9 @@ export function PostForm({ games, username, initialGameId, editing }: Props) {
       <div className="grid gap-3">
         <UploadProgress phase={phase} percent={percent} stepText={stepText} progressLabel={t("progressLabel")} />
         <div className="flex flex-wrap gap-3">
-          <Button type="submit" disabled={busy}>
+          <SubmitButton ready={ready} disabled={busy}>
             {editing ? t("edit.submit") : t("submit")}
-          </Button>
+          </SubmitButton>
           {editing ? (
             <Button asChild variant="outline">
               <Link href={`/u/${username}`}>{t("edit.cancel")}</Link>

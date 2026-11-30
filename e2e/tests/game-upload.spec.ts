@@ -176,7 +176,7 @@ test("al terminar de subir, la página del juego se abre arriba con el aviso, y 
   await expect(form.getByRole("textbox", { name: "Etiquetas" })).toHaveValue("");
   await expect(form.getByRole("textbox", { name: "Cómo se juega" })).toHaveValue("");
   await expect(page.getByText("moon-runner.zip ·")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Subir juego" })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Subir juego" })).toBeDisabled();
 });
 
 test("el servidor valida otra vez: campos vacíos, imágenes falsas y diminutas se rechazan sin crear nada", async ({ page }, testInfo) => {
@@ -184,11 +184,14 @@ test("el servidor valida otra vez: campos vacíos, imágenes falsas y diminutas 
   const username = await signUp(page, "valida", testInfo.project.name);
   await gotoReady(page, "/games/new");
 
+  // Sin título ni género el botón no se habilita aunque ya esté el .zip; con espacios en el título, tampoco.
+  const submit = page.getByRole("button", { name: "Subir juego" });
+  await expect(submit).toBeDisabled();
   await attachZip(page);
-  await page.getByRole("button", { name: "Subir juego" }).click();
-  await expect(page.getByText("Poné un título de hasta 80 caracteres.")).toBeVisible();
-  await expect(page.getByText("Elegí un género de la lista.")).toBeVisible();
-  await expect(page.getByLabel("Título")).toBeFocused();
+  await expect(submit).toBeDisabled();
+  await page.getByLabel("Título").fill("   ");
+  await page.getByLabel("Género").selectOption({ index: 1 });
+  await expect(submit).toBeDisabled();
 
   await fillDetails(page, uniqueTitle("Con imágenes malas"));
   await page.getByLabel("Portada (opcional)").setInputFiles({ name: "cover.png", mimeType: "image/png", buffer: Buffer.from("<html>no soy una imagen</html>") });
@@ -325,6 +328,8 @@ test("editar un juego ya subido: cambia los datos, la portada, el GIF y las preg
   expect((await request.get(oldCoverUrl)).status()).toBe(200);
   expect((await request.get(oldGifUrl)).status()).toBe(200);
 
+  // Al entrar no hay nada que guardar: el botón se habilita recién al cambiar algo.
+  await expect(page.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
   await page.getByLabel("Título").fill("");
   await page.getByRole("button", { name: "Guardar cambios" }).click();
   await expect(page.getByText("Poné un título de hasta 80 caracteres.")).toBeVisible();

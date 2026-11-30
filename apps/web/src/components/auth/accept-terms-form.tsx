@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FormMessage } from "@/components/ui/form-message";
 import { Label } from "@/components/ui/label";
@@ -59,9 +59,9 @@ export function AcceptTermsForm({ next }: { next: string }) {
         ) : null}
       </div>
 
-      <Button type="submit" disabled={pending}>
+      <SubmitButton when="complete" disabled={pending}>
         {pending ? t("submitting") : t("submit")}
-      </Button>
+      </SubmitButton>
 
       <p className="text-sm text-text-2">
         {t.rich("decline", {}, {

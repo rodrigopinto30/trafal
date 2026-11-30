@@ -43,8 +43,8 @@ test("pide la contraseña actual y que la nueva sea válida, distinta y repetida
   await expect(current).toHaveAttribute("autocomplete", "current-password");
   await expect(next).toHaveAttribute("autocomplete", "new-password");
 
-  await submit.click();
-  await expect(section.getByText("Escribí tu contraseña actual.")).toBeVisible();
+  // Vacío no se puede mandar: el botón se habilita recién con las tres contraseñas escritas.
+  await expect(submit).toBeDisabled();
 
   await current.fill("NoEsLaMia123");
   await next.fill(NEW);

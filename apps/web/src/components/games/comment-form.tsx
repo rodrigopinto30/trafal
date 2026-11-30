@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Field } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { Textarea } from "@/components/ui/textarea";
@@ -74,9 +75,9 @@ export function CommentForm({ target, id, parentId, questionId, replyToName, sig
         {(control) => <Textarea {...control} value={body} rows={isReply || isAnswer ? 3 : 4} placeholder={t("placeholder")} autoFocus={autoFocus} disabled={pending} onChange={(event) => setBody(event.target.value)} />}
       </Field>
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" disabled={pending}>
+        <SubmitButton ready={body.trim() !== ""} disabled={pending}>
           {isReply ? t("replySubmit") : isAnswer ? t("answerSubmit") : t("submit")}
-        </Button>
+        </SubmitButton>
         {onDone ? (
           <Button type="button" variant="outline" onClick={onDone} disabled={pending}>
             {t("cancel")}

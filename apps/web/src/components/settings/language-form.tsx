@@ -2,12 +2,11 @@
 
 import { CheckIcon } from "lucide-react";
 import { useActionState, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { FormMessage } from "@/components/ui/form-message";
 import { useLocale, useTranslations } from "@/i18n/client";
 import { locales, type Locale } from "@/i18n/config";
 import { initialFormState } from "@/lib/forms";
-import { useSuccessToast } from "@/lib/use-success-toast";
 import { updatePreferencesAction } from "@/lib/settings/actions";
 
 /**
@@ -21,7 +20,6 @@ export function LanguageForm() {
   const [state, formAction, pending] = useActionState(updatePreferencesAction, initialFormState);
   const [chosen, setChosen] = useState<Locale>(current);
 
-  useSuccessToast(state);
 
   return (
     <form action={formAction} noValidate className="grid gap-5">
@@ -51,9 +49,9 @@ export function LanguageForm() {
       </fieldset>
 
       <div>
-        <Button type="submit" disabled={pending}>
+        <SubmitButton ready={chosen !== current} disabled={pending}>
           {pending ? tc("saving") : t("preferences.save")}
-        </Button>
+        </SubmitButton>
       </div>
     </form>
   );

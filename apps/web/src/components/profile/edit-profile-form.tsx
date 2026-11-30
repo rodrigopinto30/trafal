@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { TopicGrid } from "@/components/profile/topic-grid";
 import { SettingsSection } from "@/components/settings/settings-section";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Field } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { Input } from "@/components/ui/input";
@@ -91,9 +91,9 @@ export function EditProfileForm({ countries, ...initial }: Props) {
       </SettingsSection>
 
       <div>
-        <Button type="submit" disabled={pending}>
+        <SubmitButton when="changed" savedKey={state.status === "success" ? state : undefined} disabled={pending}>
           {pending ? tc("saving") : tc("save")}
-        </Button>
+        </SubmitButton>
       </div>
     </form>
   );

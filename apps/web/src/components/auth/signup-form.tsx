@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { CaptchaField, captchaEnabled } from "@/components/security/captcha-field";
 import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
@@ -124,9 +125,9 @@ function SignupFields() {
 
       <CaptchaField action="signup" resetKey={state} onReadyChange={setCaptchaReady} />
 
-      <Button type="submit" disabled={pending || !captchaReady}>
+      <SubmitButton when="complete" disabled={pending || !captchaReady}>
         {pending ? t("signup.submitting") : t("signup.submit")}
-      </Button>
+      </SubmitButton>
     </form>
   );
 }

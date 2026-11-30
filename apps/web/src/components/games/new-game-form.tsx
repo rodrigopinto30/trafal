@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { UploadProgress } from "@/components/games/upload-progress";
 import { SettingsSection } from "@/components/settings/settings-section";
 import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -277,7 +278,7 @@ function GameUploadForm() {
               {t("retryUpload")}
             </Button>
           ) : (
-            <Button type="submit" disabled={zipLocked}>
+            <SubmitButton when="complete" disabled={zipLocked}>
               {busy ? (
                 <>
                   <Loader2Icon className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
@@ -288,7 +289,7 @@ function GameUploadForm() {
               ) : (
                 t("submit")
               )}
-            </Button>
+            </SubmitButton>
           )}
         </div>
       </div>

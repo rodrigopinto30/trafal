@@ -95,13 +95,15 @@ test("se publica un avance con una imagen, un GIF y un video, y se ven en el per
 
 test("el formulario avisa de lo que falta y el servidor rechaza archivos falsos sin dejar nada publicado", async () => {
   await gotoReady(author, "/posts/new");
-  await author.getByRole("button", { name: "Publicar", exact: true }).click();
-  await expect(author.getByText("Escribí algo para publicar.")).toBeVisible();
+  const publish = author.getByRole("button", { name: "Publicar", exact: true });
+  // Sin texto (o con un «Nuevo juego» sin el juego) el botón no se habilita.
+  await expect(publish).toBeDisabled();
+  await author.getByLabel("Qué querés contar").fill("   ");
+  await expect(publish).toBeDisabled();
 
   await author.getByLabel("Tipo de publicación").selectOption("nuevo_juego");
   await author.getByLabel("Qué querés contar").fill("Presento mi juego");
-  await author.getByRole("button", { name: "Publicar", exact: true }).click();
-  await expect(author.getByText(/Un «Nuevo juego» tiene que llevar el juego/)).toBeVisible();
+  await expect(publish).toBeDisabled();
 
   await author.getByLabel("Tipo de publicación").selectOption("avance");
   await author.getByLabel("Qué querés contar").fill("Este no se tiene que publicar");
@@ -203,6 +205,13 @@ test("el autor edita todo: tipo, juego, texto y archivos (quitar, agregar, reord
   const files = author.getByRole("list", { name: "Archivos elegidos" });
   await expect(files.getByRole("listitem")).toHaveCount(3);
   await expect(files.getByText("Archivo actual")).toHaveCount(3);
+  // Sin cambios no hay nada que guardar; cambiar un archivo de lugar ya cuenta como cambio.
+  const save = author.getByRole("button", { name: "Guardar cambios" });
+  await expect(save).toBeDisabled();
+  await author.getByRole("button", { name: /^Mover .* después$/ }).first().click();
+  await expect(save).toBeEnabled();
+  await author.getByRole("button", { name: /^Mover .* antes$/ }).nth(1).click();
+  await expect(save).toBeDisabled();
 
   await author.getByLabel("Tipo de publicación").selectOption("pide_feedback");
   await author.getByRole("combobox", { name: "Juego", exact: true }).selectOption({ label: gameTitle });

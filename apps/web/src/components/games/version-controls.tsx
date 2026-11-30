@@ -90,7 +90,7 @@ export function VersionControls({ versionId, label, changelog, canActivate }: Pr
                 <Textarea {...control} value={draftChangelog} maxLength={VERSION_CHANGELOG_MAX} rows={5} onChange={(event) => setDraftChangelog(event.target.value)} />
               )}
             </Field>
-            <Button type="button" disabled={pending || draftLabel.trim() === ""} onClick={save}>
+            <Button type="button" disabled={pending || draftLabel.trim() === "" || (draftLabel === label && draftChangelog === changelog)} onClick={save}>
               {pending ? t("saving") : t("save")}
             </Button>
           </div>

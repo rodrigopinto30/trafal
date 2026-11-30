@@ -136,6 +136,9 @@ test("los avisos de éxito se anuncian a los lectores de pantalla (4.1.3)", asyn
   test.skip(testInfo.project.name !== "desktop", "Se mide una vez");
   await loginAndWait(page, "valen@tradfal.test", "tradfal123");
   await gotoReady(page, "/settings/profile");
+  // Un espacio al final de la bio habilita «Guardar» sin cambiar lo guardado (el servidor lo recorta).
+  const bio = page.getByLabel("Bio");
+  await bio.fill(`${await bio.inputValue()} `);
   await page.getByRole("button", { name: "Guardar cambios", exact: true }).click();
   const announced = page.locator("[aria-live]").getByText("¡Cambios guardados!");
   await expect(announced).toBeVisible();
