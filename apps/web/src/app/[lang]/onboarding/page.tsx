@@ -35,9 +35,18 @@ async function OnboardingContent({ searchParams }: { searchParams: PageProps<"/[
   const meta = user.user_metadata as Record<string, unknown>;
   const discordName = (meta.custom_claims as Record<string, unknown> | undefined)?.global_name;
   const suggestedName = [discordName, meta.full_name, meta.name].find((value): value is string => typeof value === "string" && value.trim() !== "");
-  const defaultDisplayName = suggestedName ?? user.email?.split("@")[0] ?? "";
+  const [suggestedFirst = "", ...suggestedRest] = (suggestedName ?? "").trim().split(/\s+/);
+  const given = typeof meta.given_name === "string" ? meta.given_name.trim() : "";
+  const family = typeof meta.family_name === "string" ? meta.family_name.trim() : "";
 
-  return <OnboardingForm next={next} defaultDisplayName={defaultDisplayName} askConsent={!consentedAtSignup(user)} />;
+  return (
+    <OnboardingForm
+      next={next}
+      defaultFirstName={given || suggestedFirst}
+      defaultLastName={family || suggestedRest.join(" ")}
+      askConsent={!consentedAtSignup(user)}
+    />
+  );
 }
 
 function FormSkeleton() {

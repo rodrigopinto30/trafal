@@ -248,15 +248,17 @@
     },
     "usernameSuggest": "You could try:",
     "usernameSuggestUse": "Use @{username}",
-    "displayName": "Your name",
-    "displayNameHint": "It can be your real name or an artist name.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "nameHint": "This is how people will see you on Tradfal: your first and last name.",
     "submit": "Enter Tradfal",
     "submitting": "Saving…",
     "errors": {
       "username_taken": "Someone else already uses that @username. Pick another one.",
       "invalid_username": "That @username isn't valid: use 3 to 30 characters from letters, numbers, dots or underscores.",
       "reserved_username": "That @username isn't available. Pick another one.",
-      "invalid_display_name": "Enter your name (up to 50 characters).",
+      "invalid_first_name": "Enter your first name (up to 50 characters).",
+      "invalid_last_name": "Enter your last name (up to 50 characters).",
       "age_confirmation_required": "You need to confirm that you're {age} or older.",
       "terms_required": "You need to accept the terms to continue.",
       "already_onboarded": "Your profile was already created.",
@@ -712,7 +714,8 @@
       "title": "Edit profile",
       "subtitle": "Tell the community who you are and which genres you like.",
       "aboutTitle": "About you",
-      "displayName": "Name",
+      "firstName": "First name",
+      "lastName": "Last name",
       "bio": "Bio",
       "bioHint": "Tell us something about you (up to 280 characters).",
       "city": "City",
@@ -1556,6 +1559,9 @@
         "appealOverturned": "We reviewed your appeal: we reversed the decision",
         "counterUpheld": "We reviewed your counter-notice: the content stays hidden",
         "counterOverturned": "We reviewed your counter-notice: we published the content again"
+      },
+      "profile": {
+        "completeName": "Complete your profile: add your last name so your full name shows."
       }
     },
     "answer": "Answer: {note}",

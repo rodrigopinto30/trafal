@@ -26,6 +26,8 @@ export function notificationSentence(item: NotificationItem, t: NotificationsTra
       return t("items.versionReady", { version: item.version?.label ?? "", title });
     case "version_error":
       return t("items.versionError", { version: item.version?.label ?? "", title });
+    case "profile":
+      return t("items.profile.completeName");
     case "moderation": {
       const action = item.data.action;
       if (action === "suspend") return t("items.moderation.suspend");

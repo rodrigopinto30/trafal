@@ -9,6 +9,10 @@ describe("notificationHref", () => {
     expect(notificationHref({ ...base, type: "follow" })).toBeNull();
   });
 
+  it("leads the notice to complete the profile to the profile settings", () => {
+    expect(notificationHref({ ...base, type: "profile", data: { action: "complete_name" } })).toBe("/settings/profile");
+  });
+
   it("leads comments, replies, likes and helpful to the game or the update", () => {
     for (const type of ["comment", "reply", "like", "helpful"] as const) {
       expect(notificationHref({ ...base, type, game: { public_id: "orbita", title: "Órbita" } })).toBe("/games/orbita");

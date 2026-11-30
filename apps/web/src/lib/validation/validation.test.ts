@@ -160,23 +160,25 @@ describe("usernameSchema y onboardingSchema", () => {
     const result = usernameSchema.safeParse("Admin");
     expect(!result.success && result.error.issues[0]?.message).toBe("reserved_username");
   });
-  it("onboarding valida usuario y nombre", () => {
-    const ok = onboardingSchema.safeParse({ username: " Valen_Makes2 ", displayName: "  Valentina   Ruiz " });
-    expect(ok.success && ok.data).toEqual({ username: "valen_makes2", displayName: "Valentina Ruiz" });
-    const bad = onboardingSchema.safeParse({ username: "a", displayName: "   " });
+  it("onboarding valida usuario, nombre y apellido", () => {
+    const ok = onboardingSchema.safeParse({ username: " Valen_Makes2 ", firstName: "  Valentina  ", lastName: " Ruiz   Paz " });
+    expect(ok.success && ok.data).toEqual({ username: "valen_makes2", firstName: "Valentina", lastName: "Ruiz Paz" });
+    const bad = onboardingSchema.safeParse({ username: "a", firstName: "   ", lastName: "" });
     expect(!bad.success && bad.error.issues.map((i) => [i.path[0], i.message])).toEqual([
       ["username", "invalid_username"],
-      ["displayName", "invalid_display_name"],
+      ["firstName", "invalid_first_name"],
+      ["lastName", "invalid_last_name"],
     ]);
   });
-  it("el nombre admite hasta 50 caracteres (un emoji cuenta como uno)", () => {
-    expect(onboardingSchema.safeParse({ username: "rodri", displayName: "😀".repeat(50) }).success).toBe(true);
-    expect(onboardingSchema.safeParse({ username: "rodri", displayName: "x".repeat(51) }).success).toBe(false);
+  it("el nombre y el apellido admiten hasta 50 caracteres cada uno (un emoji cuenta como uno)", () => {
+    expect(onboardingSchema.safeParse({ username: "rodri", firstName: "😀".repeat(50), lastName: "x".repeat(50) }).success).toBe(true);
+    expect(onboardingSchema.safeParse({ username: "rodri", firstName: "x".repeat(51), lastName: "Paz" }).success).toBe(false);
+    expect(onboardingSchema.safeParse({ username: "rodri", firstName: "Ana", lastName: "x".repeat(51) }).success).toBe(false);
   });
 });
 
 describe("updateProfileSchema", () => {
-  const base = { displayName: "Valen", bio: "", city: "", country: "", favoriteGenres: [] };
+  const base = { firstName: "Valen", lastName: "Ruiz", bio: "", city: "", country: "", favoriteGenres: [] };
 
   it("normaliza y convierte vacíos en null", () => {
     const result = updateProfileSchema.safeParse({ ...base, city: "  Rosario ", country: " ar ", bio: "Hola\r\n\r\n\r\nmundo" });
@@ -194,7 +196,8 @@ describe("updateProfileSchema", () => {
     [{ country: "ZZ" }, "country", "invalidCountry"],
     [{ country: "ARG" }, "country", "invalidCountry"],
     [{ favoriteGenres: ["nope"] }, "favoriteGenres", "invalidGenre"],
-    [{ displayName: "   " }, "displayName", "invalid_display_name"],
+    [{ firstName: "   " }, "firstName", "invalid_first_name"],
+    [{ lastName: "" }, "lastName", "invalid_last_name"],
   ])("rechaza %j", (patch, field, key) => {
     const result = updateProfileSchema.safeParse({ ...base, ...patch });
     expect(!result.success && result.error.issues.map((i) => [i.path[0], i.message])).toEqual([[field, key]]);
@@ -204,8 +207,8 @@ describe("updateProfileSchema", () => {
     expect(updateProfileSchema.safeParse({ ...base, favoriteGenres: all }).success).toBe(true);
   });
   it("saca los caracteres invisibles del nombre y la bio", () => {
-    const result = updateProfileSchema.safeParse({ ...base, displayName: "\u202EAdmin", bio: "\u200Bhola" });
-    expect(result.success && [result.data.displayName, result.data.bio]).toEqual(["Admin", "hola"]);
+    const result = updateProfileSchema.safeParse({ ...base, firstName: "\u202EAdmin", lastName: "\u200BRuiz", bio: "\u200Bhola" });
+    expect(result.success && [result.data.firstName, result.data.lastName, result.data.bio]).toEqual(["Admin", "Ruiz", "hola"]);
   });
 });
 
@@ -271,8 +274,8 @@ describe("las claves de error de los esquemas existen en las traducciones", () =
     });
     it(`settings.errors (${locale})`, () => {
       for (const key of SETTINGS_FORM_ERROR_KEYS) {
-        // «invalid_display_name» se traduce con el texto del onboarding (es el mismo mensaje).
-        const home = key === "invalid_display_name" ? messages.onboarding.errors : messages.settings.errors;
+        // El nombre y el apellido se traducen con el texto del onboarding (es el mismo mensaje).
+        const home = key === "invalid_first_name" || key === "invalid_last_name" ? messages.onboarding.errors : messages.settings.errors;
         expect(home, key).toHaveProperty(key);
       }
     });

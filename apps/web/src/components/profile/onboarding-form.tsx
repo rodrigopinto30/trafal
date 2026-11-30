@@ -15,17 +15,19 @@ import { onboardingAction } from "@/lib/profile/actions";
 import { loadBrowserClient } from "@/lib/supabase/load-client";
 import { USERNAME_MAX, checkUsernameFormat, normalizeUsername, suggestUsernames, usernameProblem } from "@/lib/username";
 import { cn } from "@/lib/utils";
+import { NAME_MAX } from "@/lib/validation/profile-rules";
 
 type UsernameStatus = "idle" | "checking" | "available" | "taken" | "invalid" | "reserved";
 
 type Props = {
   next: string | null;
-  defaultDisplayName: string;
+  defaultFirstName: string;
+  defaultLastName: string;
   /** false si ya marcó la casilla de 18+ y términos al registrarse con email. */
   askConsent: boolean;
 };
 
-export function OnboardingForm({ next, defaultDisplayName, askConsent }: Props) {
+export function OnboardingForm({ next, defaultFirstName, defaultLastName, askConsent }: Props) {
   const t = useTranslations("onboarding");
   const tAuth = useTranslations("auth");
   const locale = useLocale();
@@ -148,16 +150,15 @@ export function OnboardingForm({ next, defaultDisplayName, askConsent }: Props) 
         )}
       </Field>
 
-      <Field id="displayName" label={t("displayName")} hint={t("displayNameHint")} error={state.fieldErrors?.displayName}>
+      <Field id="firstName" label={t("firstName")} error={state.fieldErrors?.firstName}>
         {(control) => (
-          <Input
-            {...control}
-            name="displayName"
-            autoComplete="name"
-            maxLength={50}
-            required
-            defaultValue={state.values?.displayName ?? defaultDisplayName}
-          />
+          <Input {...control} name="firstName" autoComplete="given-name" maxLength={NAME_MAX} required defaultValue={state.values?.firstName ?? defaultFirstName} />
+        )}
+      </Field>
+
+      <Field id="lastName" label={t("lastName")} hint={t("nameHint")} error={state.fieldErrors?.lastName}>
+        {(control) => (
+          <Input {...control} name="lastName" autoComplete="family-name" maxLength={NAME_MAX} required defaultValue={state.values?.lastName ?? defaultLastName} />
         )}
       </Field>
 

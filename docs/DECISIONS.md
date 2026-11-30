@@ -600,6 +600,15 @@ Migración nueva: `20261120000200_admin_roles.sql`.
 |---|---|---|
 | **`start.sh` borra los contenedores apagados de Tradfal antes de levantarlos** (`docker compose rm -f`, sin `-s`) | Al reiniciar la máquina, el CLI de Supabase vuelve a crear `supabase_network_tradfal` con otro id, y los contenedores apagados de la web, el gateway y el worker seguían apuntando al viejo: Docker no podía conectarlos (`invalid cluster node while attaching to network`, pasó el 17 y el 26 de noviembre). | No guardan datos (la base vive en los volúmenes de Supabase y la web monta el código), así que compose los crea de nuevo en la red actual. Los que están corriendo no se tocan: correr `./start.sh` con todo levantado sigue sin cortar nada. |
 
+## Nombre y apellido (2026-11-30)
+
+| Decisión | Por qué | Consecuencia |
+|---|---|---|
+| **El perfil tiene nombre y apellido, los dos públicos y obligatorios para las cuentas nuevas** | Pedido del producto. | El onboarding (también con Google, que los precarga) y *Editar perfil* piden «Nombre» y «Apellido», hasta 50 caracteres cada uno. `complete_onboarding` recibe `p_first_name` y `p_last_name` (migración `20261130000100`). |
+| **El nombre público (`display_name`) lo arma la base con los dos** y nadie lo escribe directo | Todo el sitio (tarjetas, comentarios, buscador, avisos, datos estructurados) ya mostraba `display_name`: así muestra el nombre completo sin tocar cada pantalla, y no pueden quedar distintos. | `private.profiles_before_write` lo compone; se le sacó el permiso de escritura a `display_name` y se dio el de `first_name` y `last_name`. Su tope pasa a 101 caracteres. El índice del buscador se rehace si cambia cualquiera de las dos partes. |
+| **Las cuentas que ya existían conservan lo que escribieron como nombre, sin apellido, y reciben un aviso** | No se puede adivinar dónde termina el nombre y empieza el apellido, y no se borra nada. | La migración copia `display_name` a `first_name` y crea una notificación de tipo `profile` (`complete_name`) para cada cuenta sin apellido; lleva a *Configuración → Perfil*. Al guardar el perfil el apellido es obligatorio. |
+| **Las cuentas de ejemplo tienen nombre y apellido por separado** («Valentina» + «Ruiz»), con el mismo nombre público que antes | Las pruebas de e2e buscan esos nombres. «Tomi» y «Santi» quedan sin apellido. | El ayudante `registerAccount` de las pruebas usa la última palabra del nombre como apellido. |
+
 ## Botones de enviar deshabilitados hasta que haya algo que mandar (2026-11-30)
 
 | Decisión | Por qué | Consecuencia |

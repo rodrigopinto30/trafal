@@ -37,7 +37,8 @@ async function ProfileSettingsContent() {
         // dentro del componente de cliente, Node y el navegador (datos ICU distintos) renderizarían texto diferente
         // y React fallaría al hidratar, regenerando el formulario y perdiendo lo que la persona ya escribió.
         countries={countryOptions(locale)}
-        displayName={profile.display_name}
+        firstName={profile.first_name}
+        lastName={profile.last_name ?? ""}
         bio={profile.bio}
         city={profile.city ?? ""}
         country={profile.country ?? ""}

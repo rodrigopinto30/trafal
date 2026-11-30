@@ -525,14 +525,14 @@ isOneToOne: true
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar_path": string | null,"bio": string,"city": string | null,"country": string | null,"created_at": string,"display_name": string,"favorite_genres": (string)[],"followers_count": number,"following_count": number,"id": string,"updated_at": string,"username": string
+                    "avatar_path": string | null,"bio": string,"city": string | null,"country": string | null,"created_at": string,"display_name": string,"favorite_genres": (string)[],"first_name": string,"followers_count": number,"following_count": number,"id": string,"last_name": string | null,"updated_at": string,"username": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_path"?: string | null,"bio"?: string,"city"?: string | null,"country"?: string | null,"created_at"?: string,"display_name": string,"favorite_genres"?: (string)[],"followers_count"?: number,"following_count"?: number,"id": string,"updated_at"?: string,"username": string
+                    "avatar_path"?: string | null,"bio"?: string,"city"?: string | null,"country"?: string | null,"created_at"?: string,"display_name": string,"favorite_genres"?: (string)[],"first_name": string,"followers_count"?: number,"following_count"?: number,"id": string,"last_name"?: string | null,"updated_at"?: string,"username": string
                   }
                   Update: {
-                    "avatar_path"?: string | null,"bio"?: string,"city"?: string | null,"country"?: string | null,"created_at"?: string,"display_name"?: string,"favorite_genres"?: (string)[],"followers_count"?: number,"following_count"?: number,"id"?: string,"updated_at"?: string,"username"?: string
+                    "avatar_path"?: string | null,"bio"?: string,"city"?: string | null,"country"?: string | null,"created_at"?: string,"display_name"?: string,"favorite_genres"?: (string)[],"first_name"?: string,"followers_count"?: number,"following_count"?: number,"id"?: string,"last_name"?: string | null,"updated_at"?: string,"username"?: string
                   }
                   Relationships: [
                     
@@ -604,7 +604,7 @@ isOneToOne: false
 { Args: { "p_week_start"?: string }; Returns: boolean
                            },
 "complete_onboarding":
-{ Args: { "p_accept_terms": boolean,"p_age_confirmed": boolean,"p_display_name": string,"p_locale"?: string,"p_terms_version": string,"p_username": string }; Returns: {
+{ Args: { "p_accept_terms": boolean,"p_age_confirmed": boolean,"p_first_name": string,"p_last_name": string,"p_locale"?: string,"p_terms_version": string,"p_username": string }; Returns: {
               "avatar_path": string | null,
 "bio": string,
 "city": string | null,
@@ -612,9 +612,11 @@ isOneToOne: false
 "created_at": string,
 "display_name": string,
 "favorite_genres": (string)[],
+"first_name": string,
 "followers_count": number,
 "following_count": number,
 "id": string,
+"last_name": string | null,
 "updated_at": string,
 "username": string
             }
