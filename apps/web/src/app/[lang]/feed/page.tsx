@@ -71,7 +71,7 @@ async function FeedContent({ searchParams }: { searchParams: PageProps<"/[lang]/
         <div className="rounded-3xl border border-dashed border-white/20 px-6 py-12 text-center">
           <p className="mx-auto max-w-[520px] text-text-2">{scope === "following" ? t("empty.following") : effective.kind === "all" ? t("empty.all") : t("empty.kind")}</p>
           {effective.before ? (
-            <Button asChild variant="outline" size="lg" className="mt-5">
+            <Button asChild variant="outline" className="mt-5">
               <Link href={feedHref({ ...effective, before: null })}>{t("backToStart")}</Link>
             </Button>
           ) : null}
@@ -81,12 +81,12 @@ async function FeedContent({ searchParams }: { searchParams: PageProps<"/[lang]/
       {page.nextBefore || effective.before ? (
         <nav className="flex flex-wrap gap-3" aria-label={t("title")}>
           {effective.before ? (
-            <Button asChild variant="ghost" size="lg">
+            <Button asChild variant="outline">
               <Link href={feedHref({ ...effective, before: null })}>{t("backToStart")}</Link>
             </Button>
           ) : null}
           {page.nextBefore ? (
-            <Button asChild variant="outline" size="lg">
+            <Button asChild variant="outline">
               <Link href={feedHref({ ...effective, before: page.nextBefore })}>{t("older")}</Link>
             </Button>
           ) : null}

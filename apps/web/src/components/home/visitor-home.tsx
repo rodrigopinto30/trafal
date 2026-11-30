@@ -34,16 +34,16 @@ export async function VisitorHome() {
         </div>
 
         <div className="mt-6 flex flex-wrap justify-center gap-3 max-sm:flex-col">
-          <Button size="lg" asChild className="shadow-[0_0_24px_rgb(139_92_255/0.6),0_0_52px_rgb(46_230_255/0.22)]">
+          <Button asChild>
             <Link href="/signup">
               {t("ctaSignup")}
               <ArrowRightIcon aria-hidden="true" />
             </Link>
           </Button>
-          <Button size="lg" variant="outline" asChild>
+          <Button variant="outline" asChild>
             <Link href="/games/new">{t("ctaUpload")}</Link>
           </Button>
-          <SurpriseButton size="lg" />
+          <SurpriseButton />
         </div>
       </section>
 
@@ -87,10 +87,10 @@ export async function VisitorHome() {
             </h2>
             <p className="mx-auto mt-4 max-w-[560px] text-lg text-[#dcd3ff]">{t("finalText")}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3 max-sm:flex-col">
-              <Button size="xl" variant="secondary" asChild className="shadow-[0_0_24px_rgb(255_255_255/0.35)]">
+              <Button asChild>
                 <Link href="/signup">{t("ctaSignup")}</Link>
               </Button>
-              <Button size="xl" variant="outline" asChild>
+              <Button variant="outline" asChild>
                 <Link href="/games/new">{t("ctaUpload")}</Link>
               </Button>
             </div>

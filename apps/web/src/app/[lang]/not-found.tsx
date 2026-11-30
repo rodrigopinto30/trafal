@@ -9,7 +9,7 @@ export default async function NotFound() {
       <p className="pixel-label text-[13px] text-coral">404</p>
       <h1 className="mt-3 font-display text-4xl font-bold text-glow-violet">{t("notFoundTitle")}</h1>
       <p className="mt-3 text-lg text-text-2">{t("notFoundText")}</p>
-      <Button asChild size="lg" className="mt-8">
+      <Button asChild className="mt-8">
         <Link href="/">{t("backHome")}</Link>
       </Button>
     </section>

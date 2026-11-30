@@ -60,7 +60,7 @@ export function ReportDialog({ targetType, targetId, signedIn, loginHref, displa
           <FlagIcon aria-hidden="true" />
         </Button>
       ) : (
-        <Button type="button" variant="ghost" onClick={() => setOpen(true)}>
+        <Button type="button" variant="outline" onClick={() => setOpen(true)}>
           <FlagIcon aria-hidden="true" />
           {t("button")}
         </Button>
@@ -72,7 +72,7 @@ export function ReportDialog({ targetType, targetId, signedIn, loginHref, displa
             <DialogDescription>{signedIn ? t(`help.${targetType}`) : t("loginHelp")}</DialogDescription>
           </DialogHeader>
           {!signedIn ? (
-            <Button asChild size="lg">
+            <Button asChild>
               <Link href={loginHref}>{t("login")}</Link>
             </Button>
           ) : sent ? (
@@ -95,7 +95,7 @@ export function ReportDialog({ targetType, targetId, signedIn, loginHref, displa
               <Field id={`report-detail-${targetId}`} label={t("detail")} hint={t("detailHint")}>
                 {(control) => <Textarea {...control} value={detail} maxLength={REPORT_DETAIL_MAX} rows={4} onChange={(event) => setDetail(event.target.value)} />}
               </Field>
-              <Button type="button" size="lg" disabled={pending || reason === ""} onClick={submit}>
+              <Button type="button" disabled={pending || reason === ""} onClick={submit}>
                 {pending ? t("sending") : t("submit")}
               </Button>
             </div>

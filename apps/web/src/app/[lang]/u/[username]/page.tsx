@@ -82,10 +82,10 @@ async function ProfileContent({ params }: { params: PageProps<"/[lang]/u/[userna
 
   const action = isOwn ? (
     <div className="flex flex-wrap gap-3">
-      <Button asChild size="lg">
+      <Button asChild>
         <Link href="/posts/new">{tPosts("publish")}</Link>
       </Button>
-      <Button asChild variant="outline" size="lg">
+      <Button asChild variant="outline">
         <Link href="/settings/profile">{t("edit")}</Link>
       </Button>
     </div>
@@ -139,7 +139,7 @@ function CompleteProfileCard({ title, text, cta }: { title: string; text: string
         <h2 className="font-display text-lg font-bold">{title}</h2>
         <p className="mt-1 text-sm text-text-2">{text}</p>
       </div>
-      <Button asChild variant="outline" size="lg">
+      <Button asChild variant="outline">
         <Link href="/settings/profile">{cta}</Link>
       </Button>
     </aside>
@@ -169,7 +169,7 @@ function EmptyState({ text, cta }: { text: string; cta?: { href: string; label: 
     <div className="rounded-3xl border border-dashed border-white/20 px-6 py-12 text-center">
       <p className="text-text-2">{text}</p>
       {cta ? (
-        <Button asChild size="lg" className="mt-5">
+        <Button asChild className="mt-5">
           <Link href={cta.href}>{cta.label}</Link>
         </Button>
       ) : null}

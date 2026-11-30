@@ -70,7 +70,7 @@ export function VersionControls({ versionId, label, changelog, canActivate }: Pr
             {pending ? t("activating") : t("activate")}
           </Button>
         ) : null}
-        <Button type="button" variant="ghost" onClick={() => onOpenChange(true)} aria-label={t("editAria", { label })}>
+        <Button type="button" variant="outline" onClick={() => onOpenChange(true)} aria-label={t("editAria", { label })}>
           {t("edit")}
         </Button>
       </div>
@@ -90,7 +90,7 @@ export function VersionControls({ versionId, label, changelog, canActivate }: Pr
                 <Textarea {...control} value={draftChangelog} maxLength={VERSION_CHANGELOG_MAX} rows={5} onChange={(event) => setDraftChangelog(event.target.value)} />
               )}
             </Field>
-            <Button type="button" size="lg" disabled={pending || draftLabel.trim() === ""} onClick={save}>
+            <Button type="button" disabled={pending || draftLabel.trim() === ""} onClick={save}>
               {pending ? t("saving") : t("save")}
             </Button>
           </div>

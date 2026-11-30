@@ -144,12 +144,12 @@ async function Appeals({ searchParams }: { searchParams: PageProps<"/[lang]/admi
       {before || nextBefore ? (
         <nav className="flex flex-wrap gap-3" aria-label={t("appeals.title")}>
           {before ? (
-            <Button asChild variant="ghost" size="lg">
+            <Button asChild variant="outline">
               <Link href={hrefOf(filter)}>{t("reports.backToStart")}</Link>
             </Button>
           ) : null}
           {nextBefore ? (
-            <Button asChild variant="outline" size="lg">
+            <Button asChild variant="outline">
               <Link href={hrefOf(filter, nextBefore)}>{filter === "resolved" ? t("reports.olderResolved") : t("reports.older")}</Link>
             </Button>
           ) : null}

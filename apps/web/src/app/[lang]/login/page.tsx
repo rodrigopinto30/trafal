@@ -64,7 +64,7 @@ function FormSkeleton() {
     <div className="grid gap-5" aria-hidden="true">
       <Skeleton className="h-[74px]" />
       <Skeleton className="h-[74px]" />
-      <Skeleton className="h-[50px] rounded-full" />
+      <Skeleton className="h-11 rounded-full" />
     </div>
   );
 }

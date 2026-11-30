@@ -30,7 +30,7 @@ export function FollowButton({ targetId, username, initialFollowing, signedIn, r
 
   if (!signedIn) {
     return (
-      <Button asChild variant="secondary" size="lg">
+      <Button asChild>
         <Link href={`/login?next=${encodeURIComponent(`/u/${username}`)}`} title={t("loginToFollow")}>
           <PlusIcon aria-hidden="true" />
           {t("follow")}
@@ -45,8 +45,7 @@ export function FollowButton({ targetId, username, initialFollowing, signedIn, r
   return (
     <Button
       type="button"
-      size="lg"
-      variant={optimistic ? "outline" : "secondary"}
+      variant={optimistic ? "outline" : "default"}
       aria-pressed={optimistic}
       aria-label={action}
       onClick={() => {

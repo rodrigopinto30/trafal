@@ -22,7 +22,7 @@ export function ForgotPasswordForm() {
       <div className="grid gap-5" role="status">
         <h2 className="font-display text-2xl font-bold">{t("forgot.sentTitle")}</h2>
         <p className="text-text-2">{t("forgot.sentText")}</p>
-        <Button asChild variant="outline" size="lg">
+        <Button asChild variant="outline">
           <Link href="/login">{t("forgot.back")}</Link>
         </Button>
       </div>
@@ -39,7 +39,7 @@ export function ForgotPasswordForm() {
         )}
       </Field>
       <CaptchaField action="recover" resetKey={state} onReadyChange={setCaptchaReady} />
-      <Button type="submit" size="lg" disabled={pending || !captchaReady}>
+      <Button type="submit" disabled={pending || !captchaReady}>
         {pending ? t("forgot.submitting") : t("forgot.submit")}
       </Button>
     </form>

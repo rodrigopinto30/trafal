@@ -98,21 +98,21 @@ export function CommentActions({ commentId, body, authorName, isReply, isOwn, ca
     <div className="mt-1 grid gap-3">
       <div className="flex flex-wrap items-center gap-x-2">
         {isReply ? null : (
-          <Button type="button" variant="ghost" aria-expanded={replying} onClick={() => setReplying((open) => !open)}>
+          <Button type="button" variant="outline" aria-expanded={replying} onClick={() => setReplying((open) => !open)}>
             {t("reply")}
           </Button>
         )}
         {canMarkHelpful ? (
-          <Button type="button" variant={helpful ? "outline" : "ghost"} aria-pressed={helpful} disabled={pending} onClick={toggleHelpful}>
+          <Button type="button" variant="outline" className={helpful ? "border-cyan/70 bg-cyan/15 text-cyan" : undefined} aria-pressed={helpful} disabled={pending} onClick={toggleHelpful}>
             {helpful ? t("helpfulOn") : t("helpful")}
           </Button>
         ) : null}
         {isOwn ? (
           <>
-            <Button type="button" variant="ghost" onClick={() => setDialog("edit")}>
+            <Button type="button" variant="outline" onClick={() => setDialog("edit")}>
               {t("edit")}
             </Button>
-            <Button type="button" variant="ghost" onClick={() => setDialog("delete")}>
+            <Button type="button" variant="outline" onClick={() => setDialog("delete")}>
               {t("delete")}
             </Button>
           </>

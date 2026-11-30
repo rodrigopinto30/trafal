@@ -35,7 +35,7 @@ function SignupFields() {
       <div className="grid gap-5" role="status">
         <h2 className="font-display text-2xl font-bold">{t("checkEmail.title")}</h2>
         <p className="text-text-2">{t.rich("checkEmail.text", { email: state.sentTo ?? "" }, { strong: (c) => <strong className="break-all text-foreground">{c}</strong> })}</p>
-        <Button asChild variant="outline" size="lg">
+        <Button asChild variant="outline">
           <Link href="/login">{t("checkEmail.back")}</Link>
         </Button>
       </div>
@@ -124,7 +124,7 @@ function SignupFields() {
 
       <CaptchaField action="signup" resetKey={state} onReadyChange={setCaptchaReady} />
 
-      <Button type="submit" size="lg" disabled={pending || !captchaReady}>
+      <Button type="submit" disabled={pending || !captchaReady}>
         {pending ? t("signup.submitting") : t("signup.submit")}
       </Button>
     </form>

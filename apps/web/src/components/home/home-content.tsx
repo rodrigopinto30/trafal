@@ -102,7 +102,7 @@ async function SignedInShelves({ userId, followingCount }: { userId: string; fol
                 <PostCard key={post.id} post={post} now={now} viewer={viewer} />
               ))}
             </div>
-            <Button asChild variant="outline" size="lg" className="mt-6">
+            <Button asChild variant="outline" className="mt-6">
               <Link href="/feed?scope=following">{t("signedIn.following.more")}</Link>
             </Button>
           </>

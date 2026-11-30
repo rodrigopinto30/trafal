@@ -61,7 +61,7 @@ async function Results({ searchParams }: { searchParams: RawParams }) {
         </h2>
         <p className="mx-auto mt-2 max-w-[520px] text-text-2">{t("emptyText")}</p>
         {query.page > 1 || query.q || hasCreatorFilters(query) ? (
-          <Button asChild variant="outline" size="lg" className="mt-6">
+          <Button asChild variant="outline" className="mt-6">
             <Link href={query.page > 1 ? creatorsHref({ ...query, page: 1 }) : "/creators"}>{query.page > 1 ? t("prev") : t("showAll")}</Link>
           </Button>
         ) : null}
@@ -87,7 +87,7 @@ async function Results({ searchParams }: { searchParams: RawParams }) {
       {pages > 1 ? (
         <nav aria-label={t("pagination")} className="flex flex-wrap items-center gap-3">
           {query.page > 1 ? (
-            <Button asChild variant="outline" size="lg">
+            <Button asChild variant="outline">
               <Link href={creatorsHref({ ...query, page: query.page - 1 })} rel="prev">
                 {t("prev")}
               </Link>
@@ -95,7 +95,7 @@ async function Results({ searchParams }: { searchParams: RawParams }) {
           ) : null}
           <span className="text-sm text-text-2">{t("pageOf", { page: query.page, pages })}</span>
           {query.page < pages ? (
-            <Button asChild variant="outline" size="lg">
+            <Button asChild variant="outline">
               <Link href={creatorsHref({ ...query, page: query.page + 1 })} rel="next">
                 {t("next")}
               </Link>

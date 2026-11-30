@@ -33,7 +33,7 @@ export function DeleteAccount({ username, method }: { username: string; method: 
 
   return (
     <>
-      <Button type="button" variant="destructive" size="lg" onClick={() => setOpen(true)}>
+      <Button type="button" variant="destructive" onClick={() => setOpen(true)}>
         {t("account.delete")}
       </Button>
       <Dialog open={open} onOpenChange={(next) => !pending && setOpen(next)}>

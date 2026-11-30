@@ -90,7 +90,7 @@ export function ClaimForm({ example }: { example: string }) {
 
       <CaptchaField action="claim" resetKey={state} onReadyChange={setCaptchaReady} />
 
-      <Button type="submit" size="lg" disabled={pending || !captchaReady}>
+      <Button type="submit" disabled={pending || !captchaReady}>
         {pending ? t("submitting") : t("submit")}
       </Button>
     </form>

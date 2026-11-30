@@ -88,10 +88,10 @@ export function ClaimActions({ claimId, status, game, post }: Props) {
         ) : null}
         {waiting ? (
           <>
-            <Button type="button" variant="ghost" onClick={() => setMode("dismiss")}>
+            <Button type="button" variant="outline" onClick={() => setMode("dismiss")}>
               {t("claims.dismiss")}
             </Button>
-            <Button type="button" variant="ghost" onClick={() => setMode("handled")}>
+            <Button type="button" variant="outline" onClick={() => setMode("handled")}>
               {t("claims.markHandled")}
             </Button>
           </>

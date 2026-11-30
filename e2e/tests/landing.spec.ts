@@ -110,7 +110,7 @@ test.describe("portada", () => {
 
 test("la portada ya no lleva la etiqueta «NUEVO» ni «La red social para quienes hacen videojuegos» sobre el título", async ({ page }) => {
   await gotoReady(page, "/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("¿Hiciste un juego?");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Donde el juego nunca se detiene");
   await expect(page.getByRole("main").getByText("NUEVO", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("main").getByText("La red social para quienes hacen videojuegos")).toHaveCount(0);
 });

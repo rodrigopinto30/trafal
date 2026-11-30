@@ -53,7 +53,7 @@ async function Content({ params }: { params: PageProps<"/[lang]/u/[username]/fol
   return (
     <div className="grid gap-6">
       <div>
-        <Button asChild variant="ghost" className="-ml-3">
+        <Button asChild variant="outline" className="-ml-3">
           <Link href={`/u/${profile.username}`}>← {t("backToProfile")}</Link>
         </Button>
         <h1 className="mt-2 font-display text-[clamp(26px,4.5vw,36px)] leading-tight font-bold text-glow-violet">

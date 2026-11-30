@@ -25,7 +25,7 @@ export function BackButton() {
 
   return (
     <div className="mx-auto w-full max-w-[1200px] px-5 pt-3">
-      <Button type="button" variant="ghost" className="-ml-3" onClick={() => (canGoBack() ? router.back() : router.push("/"))}>
+      <Button type="button" variant="outline" className="-ml-3" onClick={() => (canGoBack() ? router.back() : router.push("/"))}>
         <ArrowLeftIcon aria-hidden="true" />
         {t("backButton")}
       </Button>

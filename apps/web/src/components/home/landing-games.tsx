@@ -88,7 +88,7 @@ export async function LandingGames() {
               <PostCard key={post.id} post={post} now={now} />
             ))}
           </div>
-          <Button asChild variant="outline" size="lg" className="mt-6">
+          <Button asChild variant="outline" className="mt-6">
             <Link href="/feed">{t("sections.devlogs.more")}</Link>
           </Button>
         </ShowcaseSection>

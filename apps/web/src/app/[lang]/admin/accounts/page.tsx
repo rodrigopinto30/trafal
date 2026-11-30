@@ -57,11 +57,11 @@ async function Accounts({ searchParams }: { searchParams: PageProps<"/[lang]/adm
           )}
         </Field>
         <div className="flex gap-2">
-          <Button type="submit" size="lg">
+          <Button type="submit">
             {t("accounts.search")}
           </Button>
           {search !== "" || filter !== "all" ? (
-            <Button asChild variant="ghost" size="lg">
+            <Button asChild variant="outline">
               <Link href="/admin/accounts">{t("accounts.clear")}</Link>
             </Button>
           ) : null}
@@ -99,7 +99,7 @@ async function Accounts({ searchParams }: { searchParams: PageProps<"/[lang]/adm
                   </p>
                 ) : null}
                 <div className="flex flex-wrap items-center gap-2">
-                  <Button asChild variant="ghost">
+                  <Button asChild variant="outline">
                     <Link href={`/u/${account.username}`}>{t("accounts.viewProfile")}</Link>
                   </Button>
                   {account.id === me?.id ? (

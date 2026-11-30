@@ -196,7 +196,7 @@ export function OnboardingForm({ next, defaultDisplayName, askConsent }: Props) 
         </div>
       ) : null}
 
-      <Button type="submit" size="lg" disabled={pending}>
+      <Button type="submit" disabled={pending}>
         {pending ? t("submitting") : t("submit")}
       </Button>
     </form>

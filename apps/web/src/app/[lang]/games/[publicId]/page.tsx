@@ -148,7 +148,7 @@ async function GameContent({ params, searchParams }: { params: GamePageProps["pa
                   locale={locale}
                 />
                 <ShareButton path={`/games/${game.public_id}`} title={game.title} />
-                <SurpriseButton exclude={game.public_id} variant="ghost" />
+                <SurpriseButton exclude={game.public_id} />
               </>
             )}
           </div>

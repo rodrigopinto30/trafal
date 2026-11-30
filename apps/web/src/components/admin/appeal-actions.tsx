@@ -54,7 +54,7 @@ export function AppealActions({ appealId, targetType }: { appealId: string; targ
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        <Button type="button" variant="ghost" onClick={() => setOutcome("upheld")}>
+        <Button type="button" variant="outline" onClick={() => setOutcome("upheld")}>
           {t("appeals.actions.upheld")}
         </Button>
         <Button type="button" variant="outline" onClick={() => setOutcome("overturned")}>

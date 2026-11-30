@@ -47,7 +47,7 @@ export async function CreatorsFilters({ query }: { query: CreatorsQuery }) {
       <div className="flex flex-wrap gap-3">
         <Button type="submit">{t("apply")}</Button>
         {hasCreatorFilters(query) ? (
-          <Button asChild variant="ghost">
+          <Button asChild variant="outline">
             <Link href={creatorsHref({ ...query, genre: null, page: 1 })}>{t("clear")}</Link>
           </Button>
         ) : null}

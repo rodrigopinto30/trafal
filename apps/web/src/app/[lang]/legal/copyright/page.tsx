@@ -14,7 +14,7 @@ export default async function Page() {
     <>
       <LegalDocument id="copyright" />
       <div className="mx-auto max-w-[760px] px-5 pb-8">
-        <Button asChild size="lg">
+        <Button asChild>
           <Link href="/legal/copyright/claim">{t("linkFromLegal")}</Link>
         </Button>
       </div>

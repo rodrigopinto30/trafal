@@ -311,11 +311,11 @@ export function PostForm({ games, username, initialGameId, editing }: Props) {
       <div className="grid gap-3">
         <UploadProgress phase={phase} percent={percent} stepText={stepText} progressLabel={t("progressLabel")} />
         <div className="flex flex-wrap gap-3">
-          <Button type="submit" size="lg" disabled={busy}>
+          <Button type="submit" disabled={busy}>
             {editing ? t("edit.submit") : t("submit")}
           </Button>
           {editing ? (
-            <Button asChild variant="outline" size="lg">
+            <Button asChild variant="outline">
               <Link href={`/u/${username}`}>{t("edit.cancel")}</Link>
             </Button>
           ) : null}

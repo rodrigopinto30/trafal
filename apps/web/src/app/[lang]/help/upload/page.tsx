@@ -166,7 +166,7 @@ export default async function UploadGuidePage() {
       <header className="grid justify-items-start gap-4">
         <h1 className="font-display text-[clamp(30px,5vw,44px)] leading-[1.1] font-bold text-glow-violet">{t("title")}</h1>
         <p className="text-lg text-text-2">{t("intro")}</p>
-        <Button asChild size="lg">
+        <Button asChild>
           <Link href="/games/new">
             <UploadIcon aria-hidden="true" />
             {t("cta")}
@@ -398,7 +398,7 @@ export default async function UploadGuidePage() {
           {t("readyTitle")}
         </h2>
         <p className="text-text-2">{t("readyText")}</p>
-        <Button asChild size="lg">
+        <Button asChild>
           <Link href="/games/new">
             <RocketIcon aria-hidden="true" />
             {t("cta")}

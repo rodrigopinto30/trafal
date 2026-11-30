@@ -71,10 +71,10 @@ export async function OwnerPanel({ game, versionStatuses, justUploaded }: Props)
       </div>
       <div className="flex flex-wrap items-center gap-3">
         {canToggle ? <GameVisibilityControls gameId={game.id} published={stage === "published"} justUploaded={justUploaded} labels={labels} /> : null}
-        <Button asChild variant="outline" size="lg">
+        <Button asChild variant="outline">
           <Link href={`/games/${game.public_id}/edit`}>{t("edit")}</Link>
         </Button>
-        <Button asChild variant="outline" size="lg">
+        <Button asChild variant="outline">
           <Link href={`/games/${game.public_id}/manage`}>{t("versions")}</Link>
         </Button>
       </div>
