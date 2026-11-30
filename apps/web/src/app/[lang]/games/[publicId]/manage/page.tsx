@@ -172,10 +172,10 @@ async function ManageContent({ params }: { params: ManagePageProps["params"] }) 
       ) : null}
 
       <div className="flex flex-wrap gap-3">
-        <Button asChild variant="outline" size="lg">
+        <Button asChild variant="outline">
           <Link href={`/u/${profile.username}`}>{t("backToProfile")}</Link>
         </Button>
-        <Button asChild size="lg">
+        <Button asChild>
           <Link href="/games/new">{t("uploadAnother")}</Link>
         </Button>
       </div>

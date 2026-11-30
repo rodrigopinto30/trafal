@@ -45,11 +45,11 @@ function pngSize(bytes: Buffer): { width: number; height: number } {
 test.describe("metadatos de cada página", () => {
   test("la portada, en cada idioma: título, descripción, dirección canónica, idiomas, tarjetas y datos del sitio", async ({ request }) => {
     const es = await fetchHtml(request, "/");
-    expect(es).toContain("<title>Tradfal - ¿Hiciste un juego? Que lo jueguen.</title>");
+    expect(es).toContain("<title>Tradfal - Donde el juego nunca se detiene</title>");
     expect(meta(es, "name", "description")).toContain("red social para quienes hacen videojuegos");
     expect(link(es, "canonical")).toBe(SITE);
     expect(hreflangs(es)).toEqual({ es: `${SITE}`, en: `${SITE}/en`, "x-default": `${SITE}` });
-    expect(meta(es, "property", "og:title")).toBe("Tradfal - ¿Hiciste un juego? Que lo jueguen.");
+    expect(meta(es, "property", "og:title")).toBe("Tradfal - Donde el juego nunca se detiene");
     expect(meta(es, "property", "og:locale")).toBe("es_AR");
     expect(meta(es, "property", "og:image")).toMatch(/\/es\/opengraph-image\?/);
     expect(meta(es, "name", "twitter:card")).toBe("summary_large_image");
@@ -58,7 +58,7 @@ test.describe("metadatos de cada página", () => {
     expect(JSON.stringify(site)).toContain("/?q={search_term_string}");
 
     const en = await fetchHtml(request, "/en");
-    expect(en).toContain("<title>Tradfal - Made a game? Let people play it.</title>");
+    expect(en).toContain("<title>Tradfal - Where the game never stops</title>");
     expect(link(en, "canonical")).toBe(`${SITE}/en`);
     expect(meta(en, "property", "og:locale")).toBe("en_US");
     expect(meta(en, "property", "og:locale:alternate")).toBe("es_AR");

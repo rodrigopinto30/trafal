@@ -24,11 +24,11 @@ export function NotificationActions({ id, read }: { id: string; read: boolean })
   return (
     <div className="flex flex-wrap gap-1">
       {read ? null : (
-        <Button type="button" variant="ghost" disabled={pending} onClick={() => run(() => markNotificationReadAction({ id }))}>
+        <Button type="button" variant="outline" disabled={pending} onClick={() => run(() => markNotificationReadAction({ id }))}>
           {t("markRead")}
         </Button>
       )}
-      <Button type="button" variant="ghost" disabled={pending} onClick={() => run(() => deleteNotificationAction({ id }))}>
+      <Button type="button" variant="outline" disabled={pending} onClick={() => run(() => deleteNotificationAction({ id }))}>
         {t("dismiss")}
       </Button>
     </div>

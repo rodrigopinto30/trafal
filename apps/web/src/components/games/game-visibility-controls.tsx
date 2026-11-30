@@ -78,11 +78,11 @@ export function GameVisibilityControls({ gameId, published, justUploaded = false
   return (
     <>
       {published ? (
-        <Button type="button" size="lg" variant="outline" disabled={pending} onClick={() => setConfirming(true)}>
+        <Button type="button" variant="outline" disabled={pending} onClick={() => setConfirming(true)}>
           {labels.unpublish}
         </Button>
       ) : (
-        <Button type="button" size="lg" disabled={pending} onClick={() => change("published")}>
+        <Button type="button" disabled={pending} onClick={() => change("published")}>
           <RocketIcon aria-hidden="true" />
           {pending ? labels.publishing : labels.publish}
         </Button>
@@ -97,10 +97,10 @@ export function GameVisibilityControls({ gameId, published, justUploaded = false
           </DialogHeader>
           {message ? <FormMessage>{message}</FormMessage> : null}
           <DialogFooter>
-            <Button type="button" variant="outline" size="xl" onClick={() => closeDialogs(false)} disabled={pending}>
+            <Button type="button" variant="outline" onClick={() => closeDialogs(false)} disabled={pending}>
               {labels.readyLater}
             </Button>
-            <Button type="button" size="xl" onClick={() => change("published")} disabled={pending}>
+            <Button type="button" onClick={() => change("published")} disabled={pending}>
               <RocketIcon aria-hidden="true" />
               {pending ? labels.publishing : labels.publish}
             </Button>

@@ -32,7 +32,7 @@ export function ResetPasswordForm() {
         )}
       </Field>
 
-      <Button type="submit" size="lg" disabled={pending}>
+      <Button type="submit" disabled={pending}>
         {pending ? t("reset.submitting") : t("reset.submit")}
       </Button>
     </form>

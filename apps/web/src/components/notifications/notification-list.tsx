@@ -83,12 +83,12 @@ export function NotificationList({ rows }: { rows: NotificationRow[] }) {
         {chosen.length > 0 ? (
           <div className="flex flex-wrap items-center gap-1" role="group" aria-label={t("selectionActions")}>
             {anyUnread ? (
-              <Button type="button" variant="ghost" disabled={pending} onClick={() => run(() => setNotificationsReadAction({ ids, read: true }), t("markedRead", { count: ids.length }))}>
+              <Button type="button" variant="outline" disabled={pending} onClick={() => run(() => setNotificationsReadAction({ ids, read: true }), t("markedRead", { count: ids.length }))}>
                 {t("markSelectedRead")}
               </Button>
             ) : null}
             {anyRead ? (
-              <Button type="button" variant="ghost" disabled={pending} onClick={() => run(() => setNotificationsReadAction({ ids, read: false }), t("markedUnread", { count: ids.length }))}>
+              <Button type="button" variant="outline" disabled={pending} onClick={() => run(() => setNotificationsReadAction({ ids, read: false }), t("markedUnread", { count: ids.length }))}>
                 {t("markSelectedUnread")}
               </Button>
             ) : null}
@@ -98,12 +98,12 @@ export function NotificationList({ rows }: { rows: NotificationRow[] }) {
                 <Button type="button" variant="outline" disabled={pending} onClick={() => run(() => deleteNotificationsAction({ ids }), t("deleted", { count: ids.length }))}>
                   {t("confirmDeleteYes")}
                 </Button>
-                <Button type="button" variant="ghost" disabled={pending} onClick={() => setConfirmingDelete(false)}>
+                <Button type="button" variant="outline" disabled={pending} onClick={() => setConfirmingDelete(false)}>
                   {t("cancel")}
                 </Button>
               </>
             ) : (
-              <Button type="button" variant="ghost" disabled={pending} onClick={() => setConfirmingDelete(true)}>
+              <Button type="button" variant="outline" disabled={pending} onClick={() => setConfirmingDelete(true)}>
                 {t("deleteSelected")}
               </Button>
             )}

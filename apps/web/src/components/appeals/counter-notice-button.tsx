@@ -96,7 +96,7 @@ export function CounterNoticeButton({ targetType, targetId }: { targetType: "gam
                 {t("counter.accuracy")}
               </Label>
             </div>
-            <Button type="button" size="lg" disabled={pending || !ready} onClick={submit}>
+            <Button type="button" disabled={pending || !ready} onClick={submit}>
               {pending ? t("dialog.submitting") : t("counter.submit")}
             </Button>
           </div>

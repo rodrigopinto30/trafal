@@ -91,7 +91,7 @@ export function EditProfileForm({ countries, ...initial }: Props) {
       </SettingsSection>
 
       <div>
-        <Button type="submit" size="lg" disabled={pending}>
+        <Button type="submit" disabled={pending}>
           {pending ? tc("saving") : tc("save")}
         </Button>
       </div>

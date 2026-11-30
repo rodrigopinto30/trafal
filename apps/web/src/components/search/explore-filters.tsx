@@ -47,7 +47,7 @@ export async function ExploreFilters({ query }: { query: ExploreQuery }) {
       <div className="flex flex-wrap gap-3">
         <Button type="submit">{t("apply")}</Button>
         {hasFilters(query) ? (
-          <Button asChild variant="ghost">
+          <Button asChild variant="outline">
             <Link href={exploreHref({ ...query, genre: null, page: 1 })}>{t("clear")}</Link>
           </Button>
         ) : null}

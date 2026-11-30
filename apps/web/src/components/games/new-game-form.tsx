@@ -273,11 +273,11 @@ function GameUploadForm() {
         </UploadProgress>
         <div className="flex flex-wrap gap-3">
           {canRetry ? (
-            <Button type="button" size="lg" onClick={retryUpload}>
+            <Button type="button" onClick={retryUpload}>
               {t("retryUpload")}
             </Button>
           ) : (
-            <Button type="submit" size="lg" disabled={zipLocked}>
+            <Button type="submit" disabled={zipLocked}>
               {busy ? (
                 <>
                   <Loader2Icon className="animate-spin motion-reduce:animate-none" aria-hidden="true" />

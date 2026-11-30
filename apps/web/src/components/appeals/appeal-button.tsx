@@ -63,7 +63,7 @@ export function AppealButton({ targetType, targetId }: { targetType: AppealTarge
             <Field id={`appeal-${targetId}`} label={t("dialog.label")} hint={t("dialog.hint", { max: APPEAL_MESSAGE_MAX })}>
               {(control) => <Textarea {...control} value={text} maxLength={APPEAL_MESSAGE_MAX} rows={5} onChange={(event) => setText(event.target.value)} />}
             </Field>
-            <Button type="button" size="lg" disabled={pending || text.trim() === ""} onClick={submit}>
+            <Button type="button" disabled={pending || text.trim() === ""} onClick={submit}>
               {pending ? t("dialog.submitting") : t("dialog.submit")}
             </Button>
           </div>

@@ -81,7 +81,7 @@ function LoginFields({ next, initialError }: Props) {
 
       <CaptchaField action="login" resetKey={state} onReadyChange={setCaptchaReady} />
 
-      <Button type="submit" size="lg" disabled={pending || !captchaReady}>
+      <Button type="submit" disabled={pending || !captchaReady}>
         {pending ? t("login.submitting") : t("login.submit")}
       </Button>
     </form>

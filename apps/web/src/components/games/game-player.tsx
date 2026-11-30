@@ -251,7 +251,7 @@ export function GamePlayer({ game, frameUrl, needsIsolation, signedIn, draft = f
 
         {playing && playable ? (
           <div ref={controls} role="toolbar" aria-label={t("controls")} className="flex shrink-0 items-center justify-between gap-2 border-t border-white/10 bg-black/70 px-2 py-1.5">
-            <Button type="button" variant="ghost" aria-label={t("restart")} onClick={restart}>
+            <Button type="button" variant="outline" aria-label={t("restart")} onClick={restart}>
               <RotateCcwIcon aria-hidden="true" />
               <span className="hidden sm:inline">{t("restart")}</span>
             </Button>

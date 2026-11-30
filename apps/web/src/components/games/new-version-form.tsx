@@ -133,11 +133,11 @@ export function NewVersionForm({ gameId }: { gameId: string }) {
       />
       <div className="flex flex-wrap gap-3">
         {upload.canRetry ? (
-          <Button type="button" size="lg" onClick={retry}>
+          <Button type="button" onClick={retry}>
             {tForm("retryUpload")}
           </Button>
         ) : (
-          <Button type="submit" size="lg" disabled={busy}>
+          <Button type="submit" disabled={busy}>
             {busy ? (
               <>
                 <Loader2Icon className="animate-spin motion-reduce:animate-none" aria-hidden="true" />

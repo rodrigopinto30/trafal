@@ -69,12 +69,12 @@ async function Log({ searchParams }: { searchParams: PageProps<"/[lang]/admin/lo
       {before || nextBefore ? (
         <nav className="flex flex-wrap gap-3" aria-label={t("log.title")}>
           {before ? (
-            <Button asChild variant="ghost" size="lg">
+            <Button asChild variant="outline">
               <Link href="/admin/log">{t("log.backToStart")}</Link>
             </Button>
           ) : null}
           {nextBefore ? (
-            <Button asChild variant="outline" size="lg">
+            <Button asChild variant="outline">
               <Link href={`/admin/log?before=${encodeURIComponent(nextBefore)}`}>{t("log.older")}</Link>
             </Button>
           ) : null}

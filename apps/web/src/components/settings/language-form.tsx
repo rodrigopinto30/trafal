@@ -51,7 +51,7 @@ export function LanguageForm() {
       </fieldset>
 
       <div>
-        <Button type="submit" size="lg" disabled={pending}>
+        <Button type="submit" disabled={pending}>
           {pending ? tc("saving") : t("preferences.save")}
         </Button>
       </div>

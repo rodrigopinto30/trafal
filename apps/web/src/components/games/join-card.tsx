@@ -17,10 +17,10 @@ export function JoinCard({ title, text, signupLabel, loginLabel, className }: Jo
         <h3 className="font-display text-2xl leading-tight font-bold">{title}</h3>
         <p className="text-text-2">{text}</p>
         <div className="mt-auto flex flex-wrap gap-3">
-          <Button asChild size="lg">
+          <Button asChild>
             <Link href="/signup">{signupLabel}</Link>
           </Button>
-          <Button asChild variant="outline" size="lg">
+          <Button asChild variant="outline">
             <Link href="/login">{loginLabel}</Link>
           </Button>
         </div>

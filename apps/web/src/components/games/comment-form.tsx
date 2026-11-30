@@ -78,7 +78,7 @@ export function CommentForm({ target, id, parentId, questionId, replyToName, sig
           {isReply ? t("replySubmit") : isAnswer ? t("answerSubmit") : t("submit")}
         </Button>
         {onDone ? (
-          <Button type="button" variant="ghost" onClick={onDone} disabled={pending}>
+          <Button type="button" variant="outline" onClick={onDone} disabled={pending}>
             {t("cancel")}
           </Button>
         ) : null}

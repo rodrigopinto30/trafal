@@ -97,10 +97,10 @@ export function ReportActions({ reportId, status, targetType, targetId, targetSt
         ) : null}
         {waiting ? (
           <>
-            <Button type="button" variant="ghost" onClick={() => setMode("dismiss")}>
+            <Button type="button" variant="outline" onClick={() => setMode("dismiss")}>
               {t("reports.dismiss")}
             </Button>
-            <Button type="button" variant="ghost" onClick={() => setMode("handled")}>
+            <Button type="button" variant="outline" onClick={() => setMode("handled")}>
               {t("reports.markHandled")}
             </Button>
             {canModerate && targetStatus === "published" ? (

@@ -65,12 +65,12 @@ async function Notifications({ searchParams }: { searchParams: PageProps<"/[lang
         {before || nextBefore ? (
           <nav className="flex flex-wrap gap-3" aria-label={t("title")}>
             {before ? (
-              <Button asChild variant="ghost" size="lg">
+              <Button asChild variant="outline">
                 <Link href="/notifications">{t("backToStart")}</Link>
               </Button>
             ) : null}
             {nextBefore ? (
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="outline">
                 <Link href={`/notifications?before=${encodeURIComponent(nextBefore)}`}>{t("older")}</Link>
               </Button>
             ) : null}

@@ -14,7 +14,7 @@ export async function NavUser() {
   if (!user) {
     return (
       <div className="flex items-center gap-1">
-        <Button variant="ghost" asChild className="hidden md:inline-flex">
+        <Button variant="outline" asChild className="hidden md:inline-flex">
           <Link href="/login">{t("login")}</Link>
         </Button>
         <Button asChild>

@@ -66,7 +66,7 @@ export function PublishStatus({ stage, labels }: { stage: PublishStage; labels: 
       </ol>
       <div className="grid gap-2">
         <div>
-          <Button type="button" size="lg" disabled aria-describedby="publish-status-hint">
+          <Button type="button" disabled aria-describedby="publish-status-hint">
             {labels.publishLabel}
           </Button>
         </div>

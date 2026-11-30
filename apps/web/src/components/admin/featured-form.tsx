@@ -84,7 +84,7 @@ export function FeaturedForm({ games, weeks }: Props) {
         {(control) => <Input {...control} value={quote} maxLength={FEATURED_QUOTE_MAX} disabled={pending} autoComplete="off" onChange={(event) => setQuote(event.target.value)} />}
       </Field>
       <div>
-        <Button type="submit" size="lg" disabled={pending || gameId === ""}>
+        <Button type="submit" disabled={pending || gameId === ""}>
           {t("featured.submit")}
         </Button>
       </div>

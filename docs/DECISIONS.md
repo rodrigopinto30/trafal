@@ -600,6 +600,16 @@ Migración nueva: `20261120000200_admin_roles.sql`.
 |---|---|---|
 | **`start.sh` borra los contenedores apagados de Tradfal antes de levantarlos** (`docker compose rm -f`, sin `-s`) | Al reiniciar la máquina, el CLI de Supabase vuelve a crear `supabase_network_tradfal` con otro id, y los contenedores apagados de la web, el gateway y el worker seguían apuntando al viejo: Docker no podía conectarlos (`invalid cluster node while attaching to network`, pasó el 17 y el 26 de noviembre). | No guardan datos (la base vive en los volúmenes de Supabase y la web monta el código), así que compose los crea de nuevo en la red actual. Los que están corriendo no se tocan: correr `./start.sh` con todo levantado sigue sin cortar nada. |
 
+## Botones de un solo sistema, botón de idioma de texto y slogan (2026-11-30)
+
+| Decisión | Por qué | Consecuencia |
+|---|---|---|
+| **Dos estilos de botón para todo el sitio**: primario (degradé de violeta a azul, texto blanco) y secundario (borde fino, sin relleno) | Pedido del producto: convivían cinco aspectos (degradé, borde con relleno, blanco relleno, solo texto) y tres alturas (44, 50 y 56 px), a veces en la misma pantalla. | `Button` ya no tiene `secondary` ni el tamaño `lg`. Lo que era «solo texto» (Responder, Cancelar, Volver, Reportar, Limpiar…) pasa a secundario; `ghost` queda solo para botones de ícono. «Me sirvió» marcado se distingue con el borde y el fondo cian, como «Guardado». |
+| **Una sola altura (44 px) y la misma letra (negrita) en todos** | Mismo pedido: que un primario y un secundario lado a lado se vean del mismo tamaño. 44 px es el mínimo táctil. | Los esqueletos de los formularios de ingreso miden lo mismo (`h-11`), para que nada salte al cargar. |
+| **Excepciones que se mantienen**: lima (y tamaño grande) solo para **Jugar**, coral para **me gusta** y **borrar** | Son reglas de diseño del sitio: el color dice qué hace el botón. | `play`, `like` y `destructive` siguen en `Button`. |
+| **El botón de idioma es solo texto** («ENG»/«ESP» en la letra de los títulos, sin borde ni relleno; cian al pasar el mouse) | Pedido del producto: el botón con borde competía con «Iniciar sesión». | Es un `<button>` propio del formulario de idioma; conserva los 44 px de área táctil y el anillo de foco. |
+| **Slogan de la portada: «Donde el juego nunca se detiene»** («Where the game never stops»), con el subtítulo «El punto de partida para nuevos creadores…» | Pedido del producto. El subtítulo va con voseo («Jugá», «compartí»), como el resto del sitio. | El slogan es también el título de la pestaña y de la tarjeta para compartir (`meta.defaultTitle`, `og.tagline`); `seo.spec.ts`, `i18n.spec.ts` y `landing.spec.ts` lo buscan. |
+
 ## Servidor de juegos en producción (2026-11-30)
 
 | Decisión | Por qué | Consecuencia |

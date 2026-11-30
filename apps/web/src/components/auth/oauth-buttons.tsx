@@ -45,7 +45,7 @@ export async function OAuthButtons({ next, only }: { next: string; only?: readon
             <input type="hidden" name="lang" value={locale} />
             <input type="hidden" name="next" value={next} />
             <input type="hidden" name="provider" value={provider} />
-            <Button type="submit" variant="outline" size="lg" className="w-full">
+            <Button type="submit" variant="outline" className="w-full">
               <Logo />
               {t(provider)}
             </Button>

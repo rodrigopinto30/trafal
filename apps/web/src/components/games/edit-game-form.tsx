@@ -185,7 +185,7 @@ export function EditGameForm({ game }: EditGameFormProps) {
       <div className="grid gap-3">
         {formMessage ? <RevealedMessage>{formMessage}</RevealedMessage> : null}
         <div className="flex flex-wrap gap-3">
-          <Button type="submit" size="lg" disabled={saving}>
+          <Button type="submit" disabled={saving}>
             {saving ? (
               <>
                 <Loader2Icon className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
@@ -195,7 +195,7 @@ export function EditGameForm({ game }: EditGameFormProps) {
               tEdit("submit")
             )}
           </Button>
-          <Button asChild variant="outline" size="lg">
+          <Button asChild variant="outline">
             <Link href={`/games/${game.publicId}/manage`}>{tEdit("cancel")}</Link>
           </Button>
         </div>

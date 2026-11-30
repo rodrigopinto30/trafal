@@ -34,7 +34,7 @@ export async function ExploreResults({ query }: { query: ExploreQuery }) {
           {query.page > 1 ? t("pageEmpty") : query.q ? t("emptyTitle", { query: query.q }) : narrowed ? t("emptyFilteredTitle") : t("subtitleAll")}
         </h2>
         <p className="mx-auto mt-2 max-w-[520px] text-text-2">{narrowed ? t("emptyFilteredText") : t("emptyText")}</p>
-        <Button asChild variant="outline" size="lg" className="mt-6">
+        <Button asChild variant="outline" className="mt-6">
           <Link href={query.page > 1 ? exploreHref({ ...query, page: 1 }) : "/"}>{query.page > 1 ? t("prev") : t("showAll")}</Link>
         </Button>
       </section>
@@ -55,7 +55,7 @@ export async function ExploreResults({ query }: { query: ExploreQuery }) {
       {pages > 1 ? (
         <nav aria-label={t("pagination")} className="flex flex-wrap items-center gap-3">
           {query.page > 1 ? (
-            <Button asChild variant="outline" size="lg">
+            <Button asChild variant="outline">
               <Link href={exploreHref({ ...query, page: query.page - 1 })} rel="prev">
                 {t("prev")}
               </Link>
@@ -63,7 +63,7 @@ export async function ExploreResults({ query }: { query: ExploreQuery }) {
           ) : null}
           <span className="text-sm text-text-2">{t("pageOf", { page: query.page, pages })}</span>
           {query.page < pages ? (
-            <Button asChild variant="outline" size="lg">
+            <Button asChild variant="outline">
               <Link href={exploreHref({ ...query, page: query.page + 1 })} rel="next">
                 {t("next")}
               </Link>
