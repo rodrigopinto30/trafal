@@ -15,14 +15,14 @@ R2 quarantine (privado, vence a las 24 h)        │
 Worker Python (Docker) ──────────────────────────┘
    │  4 valida → descomprime → sube con Content-Type/Encoding
    ▼
-R2 games (privado) ◀─ binding ─ Gateway (Cloudflare Worker) ◀─ 5 <iframe sandbox>
+R2 games (privado) ◀─ S3 ─ Gateway (Docker + Cloudflare Tunnel) ◀─ 5 <iframe sandbox>
                                 {id}.GAMES_DOMAIN → games/{id}/v{n}/…
 ```
 
 - **Python solo en el worker de subidas** (y herramientas de seed). Cola en Postgres con polling; rol de Postgres mínimo; contenedor endurecido.
 - **R2 en 3 buckets**: `quarantine` (privado, expira en 24 h), `games` (privado: solo lo lee el gateway) y `media` (público, solo imagen/GIF/MP4, nunca HTML). Credenciales separadas.
 - **R2 no soporta presigned POST**: se firma un PUT con tipo y tamaño y el worker **re-verifica el tamaño real** antes de descargar. El navegador pre-chequea con las mismas reglas (solo UX).
-- **Gateway** (`apps/gateway`; en producción Cloudflare Worker, en local un contenedor Node con el mismo handler): `*.GAMES_DOMAIN` → `games/{id}/v{n}/…`; aplica CSP, `Content-Type/Encoding` y bloquea la navegación directa. En local corre el mismo handler en Node contra un S3 local. *(Spike del S3 local **resuelto el 2026-11-04**: se usa el endpoint S3 de Supabase Storage, que ya viene en la pila local; MinIO quedó descartado por estar en modo mantenimiento. Verificado: PUT firmado desde el host, CORS, lectura pública, `Content-Type`/`Cache-Control`/`Content-Encoding`, borrado y tipos MIME por bucket. Detalles y la rareza del puerto en [DECISIONS](DECISIONS.md).)*
+- **Gateway** (`apps/gateway`; un contenedor Node, en local y en producción, donde corre en el servidor de juegos detrás de un Cloudflare Tunnel: ver `docs/DESARROLLO.md` → «Servidor de juegos en producción»; pasarlo a un Cloudflare Worker queda para cuando haga falta, con un adaptador que lea el bucket por binding): `*.GAMES_DOMAIN` → `games/{id}/v{n}/…`; aplica CSP, `Content-Type/Encoding` y bloquea la navegación directa. En local corre el mismo handler en Node contra un S3 local. *(Spike del S3 local **resuelto el 2026-11-04**: se usa el endpoint S3 de Supabase Storage, que ya viene en la pila local; MinIO quedó descartado por estar en modo mantenimiento. Verificado: PUT firmado desde el host, CORS, lectura pública, `Content-Type`/`Cache-Control`/`Content-Encoding`, borrado y tipos MIME por bucket. Detalles y la rareza del puerto en [DECISIONS](DECISIONS.md).)*
 
 ## Seguridad del alojamiento de juegos
 
@@ -51,10 +51,9 @@ Godot ≥ 4.3 puede exportar sin hilos (lo recomendado); 4.0–4.2 siempre los u
 | Servicio | Gratis incluye | Lo que limita |
 |---|---|---|
 | Cloudflare R2 | 10 GB-mes, 1 M escrituras, 10 M lecturas, descarga sin costo | Los juegos se guardan **descomprimidos**; luego ≈ US$0,015/GB-mes → cupos por usuario |
-| Cloudflare Workers (gateway) | 100.000 requests/día | Cada carga de juego son varios requests; luego plan Workers Paid |
 | Supabase | 500 MB de base, 2 proyectos | Se pausa tras 1 semana sin actividad; el mail integrado tiene tope por hora → SMTP propio al lanzar |
 | Vercel Hobby | gratis | Solo uso personal/no comercial: al monetizar hace falta Pro |
-| Worker Python | — | No tiene hogar gratis en Vercel/Cloudflare: contenedor con polling (Oracle Always Free, Fly.io, Railway, Render o servidor propio) — se decide al desplegar |
+| Servidor de juegos (worker + gateway + túnel) | — | No tienen hogar gratis en Vercel/Cloudflare: un VPS chico con Docker (desde el 2026-11-30, Hostinger KVM 1 en São Paulo); el túnel de Cloudflare es gratis |
 | Dominios | — | 2 dominios (sitio y juegos), pago anual |
 
 ## Decisiones menores adoptadas
