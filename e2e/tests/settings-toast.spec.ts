@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { lettersOnly, registerAccount, uniqueSuffix } from "./helpers/session";
+import { gotoReady, lettersOnly, registerAccount, uniqueSuffix } from "./helpers/session";
 
 /**
  * El aviso «Cambios guardados» aparece al guardar y solo entonces. Next conserva las pantallas ya visitadas y, al volver
@@ -46,25 +46,16 @@ test("«Cambios guardados» no reaparece al volver a Editar perfil sin guardar n
   await expectNoToastNow(toast);
 });
 
-test("«Preferencias guardadas» tampoco reaparece al volver sin guardar", async ({ page }, testInfo) => {
+test("«Guardar preferencias» se habilita recién al elegir otro idioma", async ({ page }, testInfo) => {
   test.setTimeout(150_000);
   const suffix = uniqueSuffix(testInfo.project.name);
-  const username = `toastp_${lettersOnly(suffix)}`;
-  await registerAccount(page, { email: `e2e_toastp_${suffix}@tradfal.test`, username, displayName: "Persona Toast" });
+  await registerAccount(page, { email: `e2e_toastp_${suffix}@tradfal.test`, username: `toastp_${lettersOnly(suffix)}`, displayName: "Persona Toast" });
 
-  await page.getByRole("link", { name: "Editar perfil" }).click();
-  await page.getByRole("link", { name: "Preferencias" }).click();
-  await expect(page).toHaveURL(/\/settings\/preferences$/);
-  await page.getByRole("button", { name: "Guardar preferencias" }).click();
-  const toast = page.locator("[data-sonner-toast]");
-  await expect(toast).toHaveText(/Preferencias guardadas/);
-  await leaveToastAlone(page);
-  await expect(toast).toHaveCount(0, { timeout: 15_000 });
-
-  await page.goBack();
-  await expect(page).toHaveURL(/\/settings\/profile$/);
-  await page.waitForTimeout(500);
-  await page.goForward();
-  await expect(page).toHaveURL(/\/settings\/preferences$/);
-  await expectNoToastNow(toast);
+  await gotoReady(page, "/settings/preferences");
+  const save = page.getByRole("button", { name: "Guardar preferencias" });
+  await expect(save).toBeDisabled();
+  await page.getByText("English", { exact: true }).click();
+  await expect(save).toBeEnabled();
+  await page.getByText("Español", { exact: true }).click();
+  await expect(save).toBeDisabled();
 });

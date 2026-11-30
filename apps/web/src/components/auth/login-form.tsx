@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { CaptchaField, captchaEnabled } from "@/components/security/captcha-field";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Field } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { Input } from "@/components/ui/input";
@@ -81,9 +81,9 @@ function LoginFields({ next, initialError }: Props) {
 
       <CaptchaField action="login" resetKey={state} onReadyChange={setCaptchaReady} />
 
-      <Button type="submit" disabled={pending || !captchaReady}>
+      <SubmitButton when="complete" disabled={pending || !captchaReady}>
         {pending ? t("login.submitting") : t("login.submit")}
-      </Button>
+      </SubmitButton>
     </form>
   );
 }

@@ -600,6 +600,16 @@ Migración nueva: `20261120000200_admin_roles.sql`.
 |---|---|---|
 | **`start.sh` borra los contenedores apagados de Tradfal antes de levantarlos** (`docker compose rm -f`, sin `-s`) | Al reiniciar la máquina, el CLI de Supabase vuelve a crear `supabase_network_tradfal` con otro id, y los contenedores apagados de la web, el gateway y el worker seguían apuntando al viejo: Docker no podía conectarlos (`invalid cluster node while attaching to network`, pasó el 17 y el 26 de noviembre). | No guardan datos (la base vive en los volúmenes de Supabase y la web monta el código), así que compose los crea de nuevo en la red actual. Los que están corriendo no se tocan: correr `./start.sh` con todo levantado sigue sin cortar nada. |
 
+## Botones de enviar deshabilitados hasta que haya algo que mandar (2026-11-30)
+
+| Decisión | Por qué | Consecuencia |
+|---|---|---|
+| **El botón principal de un formulario empieza deshabilitado**: al **crear**, se habilita cuando están completos los campos obligatorios; al **editar**, cuando algo cambió | Pedido del producto: al entrar a «Editar juego» o a un formulario vacío, el botón estaba activo y mandaba algo sin sentido. | `SubmitButton` (`components/ui/submit-button.tsx`) con `when="complete"` o `when="changed"`. Empieza deshabilitado también antes de que cargue JavaScript. Enter en un campo no manda el formulario mientras el botón esté deshabilitado. |
+| **«Completo» mira solo que haya algo** (texto que no sea solo espacios, casilla tildada, opción o archivo elegidos) **en los campos con `required`**, no el formato | Si el botón esperara un email válido o una contraseña larga, la persona no sabría qué falta; el servidor sí lo explica. | Los campos obligatorios llevan `required` (el formulario tiene `noValidate`, así que el navegador no muestra sus propios avisos). Los formatos los sigue revisando el servidor. |
+| **«Cambió» compara con cómo empezó el formulario**, y deshacer el cambio lo vuelve a deshabilitar | Es lo que espera quien edita: si deja todo como estaba, no hay nada que guardar. | Compara los campos con nombre (sin los ocultos: idioma, captcha). Un formulario que sigue en pantalla después de guardar (el perfil) pasa `savedKey` para que lo guardado sea el nuevo punto de partida. Los que viven en estado de React (avances, comentarios, editar comentario o versión, idioma) pasan su condición con `ready`. |
+| **El buscador, los filtros, cerrar sesión y el botón de idioma no cambian** | No son formularios de datos: buscar vacío muestra todos los juegos. | — |
+| **«Preferencias guardadas» desaparece** | Guardar el mismo idioma era la única forma de verlo, y ahora el botón solo se habilita con otro idioma (que recarga la página en ese idioma). | — |
+
 ## Botones de un solo sistema, botón de idioma de texto y slogan (2026-11-30)
 
 | Decisión | Por qué | Consecuencia |

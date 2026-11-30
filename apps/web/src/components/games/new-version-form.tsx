@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { UploadProgress } from "@/components/games/upload-progress";
 import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { RevealedMessage } from "@/components/ui/revealed-message";
@@ -137,7 +138,7 @@ export function NewVersionForm({ gameId }: { gameId: string }) {
             {tForm("retryUpload")}
           </Button>
         ) : (
-          <Button type="submit" disabled={busy}>
+          <SubmitButton when="complete" disabled={busy}>
             {busy ? (
               <>
                 <Loader2Icon className="animate-spin motion-reduce:animate-none" aria-hidden="true" />
@@ -146,7 +147,7 @@ export function NewVersionForm({ gameId }: { gameId: string }) {
             ) : (
               t("submit")
             )}
-          </Button>
+          </SubmitButton>
         )}
       </div>
     </form>

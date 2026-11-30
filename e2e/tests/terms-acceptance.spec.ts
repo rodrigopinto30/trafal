@@ -59,8 +59,7 @@ test("con una versión vieja, el aviso aparece y las pantallas de la cuenta llev
 
 test("sin tildar la casilla no se acepta; tildada, se acepta y vuelve a donde iba", async () => {
   await gotoReady(page, "/accept-terms?next=%2Fsaved");
-  await page.getByRole("button", { name: "Aceptar y seguir" }).click();
-  await expect(page.getByText("Tildá la casilla para seguir.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Aceptar y seguir" })).toBeDisabled();
   await expect(page).toHaveURL(/\/accept-terms/);
 
   await page.getByRole("checkbox", { name: /18 años o más/ }).check();

@@ -141,7 +141,7 @@ export function CommentActions({ commentId, body, authorName, isReply, isOwn, ca
             <Button type="button" variant="outline" onClick={() => closeDialog(false)} disabled={pending}>
               {t("cancel")}
             </Button>
-            <Button type="button" onClick={save} disabled={pending}>
+            <Button type="button" onClick={save} disabled={pending || text.trim() === "" || text === body}>
               {t("save")}
             </Button>
           </DialogFooter>

@@ -10,13 +10,11 @@ import { uniqueSuffix } from "./helpers/session";
  */
 const MODE = process.env.E2E_TURNSTILE;
 
-/** The widget keeps the network busy, so «network idle» never comes: the button, enabled only once the captcha is solved, is the signal that the page is ready. (The test keys of Cloudflare solve themselves without showing anything.) */
+/** The widget keeps the network busy, so «network idle» never comes: the captcha's token, written once it is solved, is the signal that the page is ready. (The test keys of Cloudflare solve themselves without showing anything.) */
 async function openWithCaptcha(page: import("@playwright/test").Page, path: string, button: RegExp) {
   await page.goto(path);
-  const submit = page.getByRole("button", { name: button }).last();
-  await expect(submit).toBeEnabled({ timeout: 30_000 });
-  await expect(page.locator("input[name='captchaToken']")).not.toHaveValue("");
-  return submit;
+  await expect(page.locator("input[name='captchaToken']")).not.toHaveValue("", { timeout: 30_000 });
+  return page.getByRole("button", { name: button }).last();
 }
 
 async function fillClaim(page: import("@playwright/test").Page, email: string) {
@@ -43,7 +41,9 @@ test("el registro muestra el captcha, espera a que se resuelva y después deja c
 });
 
 test("el formulario de reclamos no deja enviar hasta que el captcha está resuelto", async ({ page }) => {
-  await openWithCaptcha(page, "/legal/copyright/claim", /Enviar reclamo/);
+  const submit = await openWithCaptcha(page, "/legal/copyright/claim", /Enviar reclamo/);
+  await fillClaim(page, "e2e_claim_ready@tradfal.test");
+  await expect(submit).toBeEnabled();
 });
 
 test("el servidor comprueba el captcha: con la secreta que siempre falla, el reclamo no se envía", async ({ page }) => {

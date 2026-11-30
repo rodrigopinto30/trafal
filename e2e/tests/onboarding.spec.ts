@@ -23,18 +23,22 @@ test("quien llega sin haber aceptado antes (como con Google) confirma 18+ y tér
   await expect(page.getByText("¡Está libre!")).toBeVisible();
   await page.getByLabel("Tu nombre").fill("Sin Casilla");
 
-  // Sin la casilla no se entra (lo exige la base de datos, no solo la pantalla).
-  await page.getByRole("button", { name: "Entrar a Tradfal" }).click();
-  await expect(page.getByText("Tenés que confirmar que tenés 18 años o más.")).toBeVisible();
-  await expect(page).toHaveURL(/\/onboarding/);
-
-  // Con la casilla tildada pero otro error (nombre vacío): el error es el del nombre y la casilla SIGUE tildada.
+  // Sin la casilla (o sin nombre) el botón no se habilita; la base de datos también la exige.
+  const enter = page.getByRole("button", { name: "Entrar a Tradfal" });
+  await expect(enter).toBeDisabled();
   await adult.check();
-  await page.getByLabel("Tu nombre").fill("");
-  await page.getByRole("button", { name: "Entrar a Tradfal" }).click();
-  await expect(page.getByText("Escribí tu nombre")).toBeVisible();
+  await expect(enter).toBeEnabled();
+  await page.getByLabel("Tu nombre").fill("   ");
+  await expect(enter).toBeDisabled();
+
+  // Con la casilla tildada pero otro error (el @usuario no sirve): el error es el del @usuario y la casilla SIGUE tildada.
+  await page.getByLabel("Tu nombre").fill("Sin Casilla");
+  await page.getByLabel("Tu @usuario").fill("ab");
+  await enter.click();
+  await expect(page.getByText("Ese @usuario no es válido", { exact: false }).first()).toBeVisible();
   await expect(adult).toBeChecked();
-  await expect(page.getByLabel("Tu @usuario")).toHaveValue(username);
+  await page.getByLabel("Tu @usuario").fill(username);
+  await expect(page.getByText("¡Está libre!")).toBeVisible();
 
   await page.getByLabel("Tu nombre").fill("Sin Casilla");
   await page.getByRole("button", { name: "Entrar a Tradfal" }).click();

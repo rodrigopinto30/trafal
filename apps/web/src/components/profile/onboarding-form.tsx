@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
@@ -196,9 +196,9 @@ export function OnboardingForm({ next, defaultDisplayName, askConsent }: Props) 
         </div>
       ) : null}
 
-      <Button type="submit" disabled={pending}>
+      <SubmitButton when="complete" ready={username.trim() !== ""} disabled={pending}>
         {pending ? t("submitting") : t("submit")}
-      </Button>
+      </SubmitButton>
     </form>
   );
 }

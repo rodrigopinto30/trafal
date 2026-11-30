@@ -20,13 +20,8 @@ test("una persona nueva se registra, completa su perfil, lo edita y sigue a otra
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Contraseña", { exact: true }).fill(password);
   await page.getByLabel("Repetí la contraseña").fill(password);
-  await page.getByRole("button", { name: "Crear cuenta" }).click();
-  await expect(page.getByText("Para crear tu cuenta tenés que confirmar que tenés 18 años o más")).toBeVisible();
-
-  // Tras el error no se pierde lo que ya escribió (React 19 vacía los campos no controlados al terminar la acción).
-  await expect(page.getByLabel("Email")).toHaveValue(email);
-  await expect(page.getByLabel("Contraseña", { exact: true })).toHaveValue(password);
-  await expect(page.getByLabel("Repetí la contraseña")).toHaveValue(password);
+  // Sin la casilla de 18+ y términos el botón no se habilita.
+  await expect(page.getByRole("button", { name: "Crear cuenta" })).toBeDisabled();
 
   // Con la casilla tildada pero las contraseñas distintas: el error es claro y la casilla SIGUE tildada.
   const adult = page.getByRole("checkbox", { name: /18 años o más/ });
@@ -36,6 +31,9 @@ test("una persona nueva se registra, completa su perfil, lo edita y sigue a otra
   await expect(page.getByText("Las contraseñas no coinciden.")).toBeVisible();
   await expect(adult).toBeChecked();
   await expect(page.getByLabel("Repetí la contraseña")).toHaveValue("Tradfal12346");
+  // Tras el error no se pierde lo que ya escribió (React 19 vacía los campos no controlados al terminar la acción).
+  await expect(page.getByLabel("Email")).toHaveValue(email);
+  await expect(page.getByLabel("Contraseña", { exact: true })).toHaveValue(password);
 
   await page.getByLabel("Repetí la contraseña").fill(password);
   await page.getByRole("button", { name: "Crear cuenta" }).click();

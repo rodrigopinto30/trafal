@@ -69,8 +69,10 @@ test("se comenta un juego sin elegir un tipo de comentario y aparece arriba, con
   await gotoReady(writer, GAME);
   const form = writer.getByLabel("Tu comentario").first();
   await expect(writer.getByLabel("Tipo de comentario")).toHaveCount(0);
-  await writer.getByRole("button", { name: "Comentar" }).first().click();
-  await expect(writer.getByText("Escribí algo para comentar.")).toBeVisible();
+  // Sin texto (o con solo espacios) el botón no se habilita.
+  await expect(writer.getByRole("button", { name: "Comentar" }).first()).toBeDisabled();
+  await form.fill("   ");
+  await expect(writer.getByRole("button", { name: "Comentar" }).first()).toBeDisabled();
 
   await form.fill("x".repeat(1001));
   await writer.getByRole("button", { name: "Comentar" }).first().click();
@@ -101,6 +103,7 @@ test("se edita el texto de un comentario propio, y se borra con confirmación", 
   await mine.getByRole("button", { name: "Editar" }).click();
   const dialog = writer.getByRole("dialog", { name: "Editar comentario" });
   await expect(dialog.getByLabel("Tipo de comentario")).toHaveCount(0);
+  await expect(dialog.getByRole("button", { name: "Guardar cambios" })).toBeDisabled();
   await dialog.getByLabel("Tu comentario").fill(say("El segundo nivel se siente genial."));
   await dialog.getByRole("button", { name: "Guardar cambios" }).click();
   await expect(writer.getByRole("dialog")).toHaveCount(0);

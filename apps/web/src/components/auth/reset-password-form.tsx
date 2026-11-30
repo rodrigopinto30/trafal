@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { Field } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { PasswordInput } from "@/components/ui/password-input";
@@ -32,9 +32,9 @@ export function ResetPasswordForm() {
         )}
       </Field>
 
-      <Button type="submit" disabled={pending}>
+      <SubmitButton when="complete" disabled={pending}>
         {pending ? t("reset.submitting") : t("reset.submit")}
-      </Button>
+      </SubmitButton>
     </form>
   );
 }

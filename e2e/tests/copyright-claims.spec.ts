@@ -53,11 +53,8 @@ test("desde la página de derechos de autor se llega al formulario, sin necesida
 
 test("el formulario avisa de lo que falta y de enlaces que no son de Tradfal", async () => {
   await gotoReady(visitor, "/legal/copyright/claim");
-  await visitor.getByRole("button", { name: "Enviar reclamo" }).click();
-  await expect(visitor.getByText("Escribí tu nombre completo.").first()).toBeVisible();
-  await expect(visitor.getByText("Escribí un email válido.")).toBeVisible();
-  await expect(visitor.getByText("Pegá al menos un enlace.")).toBeVisible();
-  await expect(visitor.getByText("Tenés que marcar las dos declaraciones.")).toBeVisible();
+  // Hasta completar lo obligatorio (nombre, email, obra, enlaces, las dos declaraciones y la firma) no se puede enviar.
+  await expect(visitor.getByRole("button", { name: "Enviar reclamo" })).toBeDisabled();
 
   await fillClaim(visitor, "https://otro-sitio.example/games/colectivo-152");
   await visitor.getByRole("button", { name: "Enviar reclamo" }).click();
