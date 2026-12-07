@@ -634,6 +634,9 @@ isOneToOne: false
               "quarantine_key": string,"version_id": string,"version_number": number
             }[]
                            },
+"delete_game":
+{ Args: { "p_game_id": string }; Returns: Json
+                           },
 "delete_my_account":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },

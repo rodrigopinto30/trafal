@@ -529,7 +529,7 @@
       "generic": "We couldn't change the game's status. Try again."
     },
     "activeBadge": "In use",
-    "versionsHint": "The version «in use» is the one people play. The others stay saved.",
+    "versionsHint": "The version «in use» is the one people play: the newest one that passed the review. With «Use this version» you can go back to an earlier one.",
     "changelogLabel": "What changed",
     "noChangelog": "No details.",
     "newVersionHint": "Until the new version passes the review, people keep playing the current one.",
@@ -560,6 +560,25 @@
         "text": "No version passed the review. Check the reason below and upload a new version."
       },
       "publishHint": "This button turns on when a version passes the review."
+    },
+    "delete": {
+      "sectionTitle": "Delete the game",
+      "sectionText": "It is deleted for good, with its versions, comments, likes, plays and the updates you posted about it. This cannot be undone.",
+      "button": "Delete game",
+      "title": "Delete «{title}»?",
+      "text": "The game, its versions, comments, likes, saves, plays and your updates about it are deleted. This cannot be undone.",
+      "confirmLabel": "Type the game's name to confirm",
+      "confirm": "Delete for good",
+      "deleting": "Deleting…",
+      "cancel": "Cancel",
+      "close": "Close",
+      "deleted": "You deleted the game.",
+      "errors": {
+        "confirmation": "The name does not match: type it exactly as it appears above.",
+        "moderated": "Moderation hid or removed this game, so it cannot be deleted. If you disagree, you can appeal from Settings → Moderation.",
+        "busy": "We are reviewing a version of this game. Try again in a minute.",
+        "generic": "We could not delete the game. Try again in a while."
+      }
     }
   },
   "gameOwner": {
@@ -591,7 +610,7 @@
   },
   "gameVersions": {
     "newTitle": "Upload a new version",
-    "newHelp": "Upload a new .zip with your changes. Once it passes the review, you choose whether to use it.",
+    "newHelp": "Upload a new .zip with your changes. As soon as it passes the review, it becomes the one people play.",
     "label": "Version name (optional)",
     "labelHint": "For example v0.2. If you leave it empty it is named after its number.",
     "changelog": "What changed (optional)",
@@ -1774,7 +1793,7 @@
       },
       "update": {
         "title": "Update it whenever you want",
-        "text": "From «Versions» you upload a new version and choose which one is played. From «Edit» you change the details, the cover or the GIF."
+        "text": "From «Versions» you upload a new version: as soon as it passes the review, it is the one people play (and you can go back to an earlier one). From «Edit» you change the details, the cover or the GIF."
       }
     },
     "limits": {

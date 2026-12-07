@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { DeleteGameSection } from "@/components/games/delete-game-section";
 import { EditGameForm } from "@/components/games/edit-game-form";
 import { ExtraMessages } from "@/components/i18n/extra-messages";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -39,22 +40,25 @@ async function EditGameContent({ params }: { params: EditGamePageProps["params"]
   if (!game) notFound();
 
   return (
-    <ExtraMessages namespaces={["gameForm", "gameEdit", "genres"]}>
-      <EditGameForm
-        key={game.updated_at}
-        game={{
-          id: game.id,
-          publicId: game.public_id,
-          title: game.title,
-          shortDescription: game.short_description,
-          genreId: game.genre_id,
-          tags: game.tags,
-          controls: game.controls,
-          questions: game.questions,
-          coverUrl: mediaUrl(game.cover_path),
-          gifUrl: mediaUrl(game.gif_path),
-        }}
-      />
-    </ExtraMessages>
+    <>
+      <ExtraMessages namespaces={["gameForm", "gameEdit", "genres"]}>
+        <EditGameForm
+          key={game.updated_at}
+          game={{
+            id: game.id,
+            publicId: game.public_id,
+            title: game.title,
+            shortDescription: game.short_description,
+            genreId: game.genre_id,
+            tags: game.tags,
+            controls: game.controls,
+            questions: game.questions,
+            coverUrl: mediaUrl(game.cover_path),
+            gifUrl: mediaUrl(game.gif_path),
+          }}
+        />
+      </ExtraMessages>
+      <DeleteGameSection gameId={game.id} title={game.title} />
+    </>
   );
 }

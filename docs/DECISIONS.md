@@ -600,6 +600,14 @@ Migración nueva: `20261120000200_admin_roles.sql`.
 |---|---|---|
 | **`start.sh` borra los contenedores apagados de Tradfal antes de levantarlos** (`docker compose rm -f`, sin `-s`) | Al reiniciar la máquina, el CLI de Supabase vuelve a crear `supabase_network_tradfal` con otro id, y los contenedores apagados de la web, el gateway y el worker seguían apuntando al viejo: Docker no podía conectarlos (`invalid cluster node while attaching to network`, pasó el 17 y el 26 de noviembre). | No guardan datos (la base vive en los volúmenes de Supabase y la web monta el código), así que compose los crea de nuevo en la red actual. Los que están corriendo no se tocan: correr `./start.sh` con todo levantado sigue sin cortar nada. |
 
+## Versiones que se activan solas y eliminar un juego (2026-12-07)
+
+| Decisión | Por qué | Consecuencia |
+|---|---|---|
+| **Una versión nueva pasa a ser la que se juega apenas pasa la revisión** (reemplaza «Una versión nueva nunca pasa a ser la que se juega sola») | Pedido del producto: en producción, las versiones 2 y 3 de «Zona cero» quedaron listas pero sin usar, y parecía que la subida no había funcionado. Esperar a que el creador tocara «Usar esta versión» no se entendía. | `worker.complete_version` activa la versión si es más nueva que la activa (una más vieja que termina después no la pisa). «Usar esta versión» sigue para volver atrás. Un juego oculto o dado de baja solo recibe su primera versión, como antes. Migración `20261207000100`. |
+| **El dueño puede eliminar un juego** desde *Editar*, escribiendo su nombre para confirmar (reemplaza «Un juego con versiones no se borra directo» para el dueño) | Pedido del producto. No se puede deshacer: el nombre escrito evita borrar uno por error, como al borrar la cuenta. | `delete_game(game)` (`SECURITY DEFINER`, una transacción): solo el dueño, nunca un juego que la moderación ocultó o dio de baja (es la evidencia de una decisión y se puede apelar), ni uno cuya versión el worker está revisando. Se llevan con él versiones, preguntas, comentarios, me gusta, guardados, partidas, avisos y los avances del dueño sobre ese juego; los reportes conservan su copia. Devuelve los archivos (portada, GIF, `.zip` en cuarentena, juego publicado, archivos de esos avances) y `deleteGameAction` los borra del almacenamiento después; uno que no se puede borrar queda en el log y no deshace nada. El borrado directo sigue cerrado (`games_delete`). |
+| **Eliminar un juego no devuelve subidas del día** | El tope de 5 subidas por día cuenta las versiones de las últimas 24 horas: si se borraran con el juego, subir, eliminar y volver a subir no tendría límite. | `delete_game` anota las subidas del último día en `private.deleted_uploads` (no se lee desde la API) y `create_game_version` las suma al tope. |
+
 ## Nombre y apellido (2026-11-30)
 
 | Decisión | Por qué | Consecuencia |

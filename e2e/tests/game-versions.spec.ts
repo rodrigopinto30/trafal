@@ -4,7 +4,8 @@ import { gotoReady, lettersOnly, registerAccount, uniqueSuffix } from "./helpers
 import { playableGameZip } from "./helpers/zip";
 
 /**
- * Versions of a game: upload a new one from the owner's page, edit its name and changelog, choose which one people play and see
+ * Versions of a game: upload a new one from the owner's page (it is played as soon as it passes the review), edit its name and
+ * changelog, go back to an earlier one and see
  * them listed on the public page. The gateway proves which version is being served. One account and one game for the whole file.
  */
 test.describe.configure({ mode: "serial" });
@@ -45,7 +46,7 @@ test.afterAll(async () => {
   }
 });
 
-test("se sube una versión nueva: queda en revisión y la gente sigue jugando la actual", async ({ request }) => {
+test("se sube una versión nueva: mientras se revisa se juega la actual, y apenas pasa la revisión se juega la nueva", async ({ request }) => {
   await expect(owner.getByText("En uso", { exact: true })).toHaveCount(1);
   await newVersionSection(owner).getByLabel("Nombre de la versión (opcional)").fill("v0.2 beta");
   await newVersionSection(owner).getByLabel("Qué cambió (opcional)").fill("Nivel nuevo\nY arreglos de salto");
@@ -58,16 +59,15 @@ test("se sube una versión nueva: queda en revisión y la gente sigue jugando la
   await expect(owner.getByText("Nivel nuevo")).toBeVisible();
   await expect(newVersionSection(owner).getByLabel("Nombre de la versión (opcional)")).toHaveValue("");
 
+  const second = owner.getByRole("listitem").filter({ hasText: "Versión v0.2 beta" });
+  await expect(second.getByText("En uso", { exact: true })).toBeVisible({ timeout: 20_000 });
   await expect(owner.getByText("En uso", { exact: true })).toHaveCount(1);
-  expect(await servedScript(request)).toContain('"corriendo"');
+  await expect.poll(() => servedScript(request), { timeout: 20_000, intervals: [1000] }).toContain("corriendo v2");
 });
 
-test("se elige qué versión juega la gente, y se puede volver a la anterior", async ({ request }) => {
+test("se puede volver a una versión anterior, y otra vez a la nueva", async ({ request }) => {
   const second = owner.getByRole("listitem").filter({ hasText: "Versión v0.2 beta" });
-  await second.getByRole("button", { name: "Usar esta versión" }).click();
-  await expect(second.getByText("En uso", { exact: true })).toBeVisible();
   await expect(second.getByRole("button", { name: "Usar esta versión" })).toHaveCount(0);
-  await expect.poll(() => servedScript(request), { timeout: 20_000, intervals: [1000] }).toContain("corriendo v2");
 
   const first = owner.getByRole("listitem").filter({ hasText: "Versión v1" });
   await first.getByRole("button", { name: "Usar esta versión" }).click();
