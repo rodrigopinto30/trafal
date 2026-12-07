@@ -529,7 +529,7 @@
       "generic": "No pudimos cambiar el estado del juego. Probá de nuevo."
     },
     "activeBadge": "En uso",
-    "versionsHint": "La versión «en uso» es la que juega la gente. Las demás quedan guardadas.",
+    "versionsHint": "La versión «en uso» es la que juega la gente: la más nueva que pasó la revisión. Con «Usar esta versión» podés volver a una anterior.",
     "changelogLabel": "Qué cambió",
     "noChangelog": "Sin detalles.",
     "newVersionHint": "Hasta que la nueva versión pase la revisión, la gente sigue jugando la actual.",
@@ -560,6 +560,25 @@
         "text": "Ninguna versión pasó la revisión. Mirá el motivo más abajo y subí una versión nueva."
       },
       "publishHint": "Este botón se habilita cuando una versión pase la revisión."
+    },
+    "delete": {
+      "sectionTitle": "Eliminar el juego",
+      "sectionText": "Se borra para siempre, con sus versiones, comentarios, me gusta, partidas y los avances que publicaste sobre él. No se puede deshacer.",
+      "button": "Eliminar juego",
+      "title": "¿Eliminar «{title}»?",
+      "text": "Se borran el juego, sus versiones, comentarios, me gusta, guardados, partidas y tus avances sobre él. No se puede deshacer.",
+      "confirmLabel": "Escribí el nombre del juego para confirmar",
+      "confirm": "Eliminar para siempre",
+      "deleting": "Eliminando…",
+      "cancel": "Cancelar",
+      "close": "Cerrar",
+      "deleted": "Eliminaste el juego.",
+      "errors": {
+        "confirmation": "El nombre no coincide: escribilo tal cual aparece arriba.",
+        "moderated": "Este juego lo ocultó o dio de baja la moderación, así que no se puede eliminar. Si no estás de acuerdo, podés apelar desde Configuración → Moderación.",
+        "busy": "Estamos revisando una versión de este juego. Probá de nuevo en un minuto.",
+        "generic": "No pudimos eliminar el juego. Probá de nuevo en un rato."
+      }
     }
   },
   "gameOwner": {
@@ -591,7 +610,7 @@
   },
   "gameVersions": {
     "newTitle": "Subir una versión nueva",
-    "newHelp": "Subí un .zip nuevo con los cambios. Cuando pase la revisión, vos elegís si querés usarla.",
+    "newHelp": "Subí un .zip nuevo con los cambios. Apenas pase la revisión, pasa a ser la que juega la gente.",
     "label": "Nombre de la versión (opcional)",
     "labelHint": "Por ejemplo v0.2. Si lo dejás vacío se llama como su número.",
     "changelog": "Qué cambió (opcional)",
@@ -1774,7 +1793,7 @@
       },
       "update": {
         "title": "Actualizalo cuando quieras",
-        "text": "Desde «Versiones» subís una versión nueva y elegís cuál se juega. Desde «Editar» cambiás los datos, la portada o el GIF."
+        "text": "Desde «Versiones» subís una versión nueva: apenas pasa la revisión, es la que se juega (y podés volver a una anterior). Desde «Editar» cambiás los datos, la portada o el GIF."
       }
     },
     "limits": {

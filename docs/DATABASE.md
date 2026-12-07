@@ -19,7 +19,7 @@ Postgres (vía Supabase). El esquema completo del MVP está desde la Fase 1: **2
 | `profiles` | Perfil público: @usuario (inmutable en el MVP), nombre y apellido (`first_name`, `last_name`; el nombre público `display_name` los junta y lo escribe solo la base), bio, ciudad, país, géneros favoritos, ruta de la foto, contadores | Alta: `complete_onboarding` (pide nombre y apellido). Edición: dueño, solo 7 columnas (nunca `display_name`) |
 | `profile_private` | Rol, suspensión, términos aceptados, idioma | El dueño solo cambia `locale`; el resto, funciones (`suspend_account` y `lift_suspension` para la suspensión, `set_account_role` para el rol; todas con registro) |
 | `follows` | Quién sigue a quién (grafo público) | Cada persona, solo sus filas |
-| `games` | Ficha del juego, versión activa, estado, contadores, `search_doc` (texto de búsqueda) | Dueño (borrador ⇄ publicado); moderación: funciones |
+| `games` | Ficha del juego, versión activa (la más nueva que pasó la revisión, salvo que el dueño vuelva a otra), estado, contadores, `search_doc` (texto de búsqueda) | Dueño (borrador ⇄ publicado; eliminarlo solo con `delete_game`); moderación: funciones |
 | `game_questions` | Hasta 3 preguntas de feedback (las capturas se quitaron: un juego tiene portada y un GIF opcional, `games.cover_path` y `games.gif_path`) | Dueño del juego |
 | `game_versions` | Versiones subidas (estado, si necesita aislamiento entre orígenes, errores…) | Creación y estado: **solo funciones/worker** (Fase 2) |
 | `posts`, `post_media` | Avances (4 tipos) y sus archivos | Autor |

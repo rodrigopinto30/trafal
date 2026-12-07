@@ -159,3 +159,14 @@ export const editVersionSchema = z.object({
     .refine((value) => charLength(value) >= 1 && charLength(value) <= VERSION_LABEL_MAX, "invalidLabel"),
   changelog: changelogSchema,
 });
+
+export const deleteGameSchema = z.object({ gameId: uuidSchema, confirmation: z.string().max(200) });
+
+const DELETED_GAME_OBJECT = /^covers\/[0-9a-f-]{36}\/[0-9a-f]{32}\.[a-z]{3,4}$/;
+const DELETED_GAME_FOLDER = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}(\/[A-Za-z0-9][A-Za-z0-9_-]{0,63})?\/$/;
+
+/** What `delete_game()` returns: the game's pictures and the folders of its files. Anything else is refused before touching storage. */
+export const deletedGameFilesSchema = z.object({
+  objects: z.array(z.string().regex(DELETED_GAME_OBJECT)).max(2),
+  folders: z.array(z.object({ bucket: z.enum(["media", "quarantine", "games"]), prefix: z.string().regex(DELETED_GAME_FOLDER) })).max(1000),
+});
